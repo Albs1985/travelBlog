@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { SwUpdate } from '@angular/service-worker';
 import { TranslateService } from '@ngx-translate/core';
 import { AutenticationService } from 'src/app/services/autentication.service';
 import { CommonService } from 'src/app/services/common.service';
+import { ContenidoService } from 'src/app/services/contenido.service';
 import { NotificationPushService } from 'src/app/services/notification-push.service';
 
 @Component({
@@ -18,35 +20,29 @@ export class HeaderComponent {
   // mensajeCabeceraFiltrar : boolean = false;
   // mensajeCabeceraAny : string = '';
   registrandoPush = false;
+  refrescando = false;
 
-  constructor(/*private route: ActivatedRoute, */
+  private contenidoService = inject(ContenidoService);
+  private swUpdate = inject(SwUpdate);
+
+  constructor(
               private translate: TranslateService,
               protected commonService : CommonService,
               public authenticationService: AutenticationService,
               protected notificationPushService: NotificationPushService,
               private router: Router){
-
-                // this.mensajeCabeceraAnyo = true;
-                // this.mensajeCabeceraFiltrar = false;
-                // this.mensajeCabecera = 'Viatges per any';
-
   }
 
   public changeLanguageToSpanish(): void {
     this.translate.use('es');
-    // this.translate.use('es');/*ESTO IGUAL NO HACE FALTA HACERLO DOS VECES*/
     this.isSelectedSpanish = true;
     this.isSelectedValenciano = false;
-    // console.log('Idioma cambiado al Español');
-    // this.mensajeCabecera = 'Viajes por año';
   }
   // Se cambia el idioma a Valenciano
   changeLanguageToValenciano(): void {
     this.translate.use('val');
     this.isSelectedSpanish = false;
     this.isSelectedValenciano = true;
-    // console.log('Idioma cambiado al Valenciano');
-    // this.mensajeCabecera = 'Viatges per any';
   }
 
   buscar(palabra: string): void {
@@ -70,7 +66,6 @@ export class HeaderComponent {
   async registrarDispositivo(nombreIngresado: string, inputEl?: HTMLInputElement): Promise<void> {
     const token = (localStorage.getItem('gh_travel_token') || '').trim();
     const nombre = (nombreIngresado || '').trim() || 'Móvil Albert';
-debugger
     if (!token) {
       console.warn('No hay token de GitHub guardado en localStorage (gh_travel_token).');
       return;
@@ -89,6 +84,26 @@ debugger
       console.error('Error al registrar el dispositivo push:', error);
     } finally {
       this.registrandoPush = false;
+    }
+  }
+
+  async refrescarDatos(): Promise<void> {
+    if (this.refrescando) return;
+    this.refrescando = true;
+
+    try {
+      this.contenidoService.cache.clear();
+
+      if (this.swUpdate.isEnabled) {
+        const hayNueva = await this.swUpdate.checkForUpdate();
+        if (hayNueva) {
+          await this.swUpdate.activateUpdate();
+        }
+      }
+    } catch (err) {
+      console.warn('Error al comprobar actualización antes de refrescar:', err);
+    } finally {
+      document.location.reload();
     }
   }
 }
