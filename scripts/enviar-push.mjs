@@ -10,22 +10,26 @@ const configTipo = {
   frase: {
     etiqueta: 'Nueva frase',
     cuerpo: 'Se han subido nuevas frases.',
-    ruta: '/frases'
+    ruta: '/familia',
+    query: 'seccion=frases'
   },
   fotos: {
     etiqueta: 'Nuevas fotos',
     cuerpo: 'Se han subido nuevas fotos familiares.',
-    ruta: '/fotos'
+    ruta: '/fotos',
+    query: 'filtro=galeria'
   },
   dibujo: {
     etiqueta: 'Nuevo dibujo',
     cuerpo: 'Se ha añadido un nuevo dibujo.',
-    ruta: '/dibujos'
+    ruta: '/fotos',
+    query: 'filtro=dibujos'
   },
   favorito: {
     etiqueta: 'Nuevo favorito',
     cuerpo: 'Se ha añadido una nueva foto favorita.',
-    ruta: '/favoritos'
+    ruta: '/fotos',
+    query: 'filtro=favoritos'
   },
   viaje: {
     etiqueta: 'Nuevo viaje',
@@ -35,11 +39,13 @@ const configTipo = {
   relato: {
     etiqueta: 'Nuevo relato',
     cuerpo: 'Hay un nuevo relato disponible para leer.',
-    ruta: '/relatos'
+    ruta: '/viajes'
   }
 };
 
 const cfg = configTipo[tipo] || configTipo.fotos;
+const suffixQuery = cfg.query ? `?${cfg.query}` : '';
+const urlDestino = `./#${cfg.ruta}${suffixQuery}`;
 
 setVapidDetails(
   process.env.VAPID_SUBJECT,
@@ -60,10 +66,11 @@ const payload = JSON.stringify({
     data: {
       tipo,
       ruta: cfg.ruta,
+      query: cfg.query || null,
       onActionClick: {
         default: {
           operation: 'openWindow',
-          url: `./#${cfg.ruta}`
+          url: urlDestino
         }
       }
     }
