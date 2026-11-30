@@ -79,7 +79,15 @@ const payload = JSON.stringify({
 });
 
 const activas = [];
+const origenId = (process.env.ORIGEN_ID || '').trim();
+
 for (const item of lista) {
+  if (origenId && item.id === origenId) {
+    activas.push(item);
+    console.log(`Omitido dispositivo emisor: ${item.nombre || item.id}`);
+    continue;
+  }
+
   try {
     await sendNotification(item.subscription, payload);
     activas.push(item);

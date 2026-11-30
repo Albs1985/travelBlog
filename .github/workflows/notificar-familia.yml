@@ -19,6 +19,10 @@ on:
         description: 'Título o resumen de la novedad'
         required: true
         default: 'Actualización familiar'
+      origen_id:
+        description: 'ID del dispositivo que originó el cambio (opcional)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -45,6 +49,7 @@ jobs:
         env:
           TIPO_NOVEDAD: ${{ inputs.tipo }}
           TITULO_NOVEDAD: ${{ inputs.titulo }}
+          ORIGEN_ID: ${{ inputs.origen_id }}
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}

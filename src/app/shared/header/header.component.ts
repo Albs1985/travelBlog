@@ -16,11 +16,10 @@ export class HeaderComponent {
   palabra : any;
   isSelectedSpanish : boolean = false;
   isSelectedValenciano : boolean = true;
-  // mensajeCabeceraAnyo : boolean = true;
-  // mensajeCabeceraFiltrar : boolean = false;
-  // mensajeCabeceraAny : string = '';
   registrandoPush = false;
   refrescando = false;
+  private readonly storageDeviceNameKey = 'familia_push_device_name';
+  nombreDispositivoGuardado: string = localStorage.getItem(this.storageDeviceNameKey) || '';
 
   private contenidoService = inject(ContenidoService);
   private swUpdate = inject(SwUpdate);
@@ -76,8 +75,10 @@ export class HeaderComponent {
 
     try {
       await this.notificationPushService.registrarDispositivo(token, nombre);
+      localStorage.setItem(this.storageDeviceNameKey, nombre);
+      this.nombreDispositivoGuardado = nombre;
       if (inputEl) {
-        inputEl.value = '';
+        inputEl.value = nombre;
       }
       console.log(`Dispositivo "${nombre}" registrado correctamente.`);
     } catch (error) {

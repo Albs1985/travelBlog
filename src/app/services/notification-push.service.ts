@@ -30,7 +30,8 @@ export class NotificationPushService {
   private readonly vapidPublicKey =
     'BONMFtj1iDUFVQ4NtHzsSuP0InUeR7gH7ikx6r3TY99bGAiP-EU2sDxAs2o7stWvWYye8y9c6GgooEBoRTNj8ok';
   private readonly rama = 'main';
-  private readonly rutaArchivo = 'docs/assets/push-subscriptions.json';
+  // private readonly rutaArchivo = 'docs/assets/push-subscriptions.json';
+  private readonly storageDeviceIdKey = 'familia_push_device_id';
 
   dispararNotificacion(token: string, tipo: TipoNovedadPush, titulo: string) {
     const url = `https://api.github.com/repos/${this.owner}/${this.repo}/actions/workflows/${this.workflowFile}/dispatches`;
@@ -40,11 +41,14 @@ export class NotificationPushService {
       Accept: 'application/vnd.github+json',
     });
 
+    const origenId = localStorage.getItem(this.storageDeviceIdKey) || '';
+
     const body = {
       ref: this.rama,
       inputs: {
         tipo,
         titulo,
+        origen_id: origenId,
       },
     };
 
@@ -73,6 +77,8 @@ export class NotificationPushService {
       actualizadoEn: new Date().toISOString(),
       subscription: subJson,
     };
+
+    localStorage.setItem(this.storageDeviceIdKey, idGenerado);
 
     const operacion = (data: ArchivoSuscripciones): ArchivoSuscripciones => {
       const lista = Array.isArray(data?.subscriptions) ? [...data.subscriptions] : [];
