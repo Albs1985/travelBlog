@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import webpush from 'web-push';
+import { setVapidDetails, sendNotification } from 'web-push';
 
 const tipo = process.env.TIPO_NOVEDAD || 'fotos';
 const titulo = process.env.TITULO_NOVEDAD || 'Novedad familiar';
@@ -41,7 +41,7 @@ const configTipo = {
 
 const cfg = configTipo[tipo] || configTipo.fotos;
 
-webpush.setVapidDetails(
+setVapidDetails(
   process.env.VAPID_SUBJECT,
   process.env.VAPID_PUBLIC_KEY,
   process.env.VAPID_PRIVATE_KEY
@@ -73,7 +73,7 @@ const payload = JSON.stringify({
 const activas = [];
 for (const item of lista) {
   try {
-    await webpush.sendNotification(item.subscription, payload);
+    await sendNotification(item.subscription, payload);
     activas.push(item);
     console.log(`Enviado a: ${item.nombre || item.id}`);
   } catch (err) {
