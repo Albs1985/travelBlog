@@ -76,3 +76,10 @@ for size in 72 96 128 144 152 180 192 384 512; do
   sips -z "$size" "$size" src/assets/icons/logoFamilia3.png --out "src/assets/icons/icon-${size}x${size}.png"
 done
 cp src/assets/icons/icon-180x180.png src/assets/icons/apple-touch-icon.png
+
+
+## CAMBIO DE REGISTRO DE NPM
+npm config set registry https://registry.npmjs.org/
+npm config get registry --> PARA COMPROBAR QUE HA CAMBIADO
+rm -rf node_modules package-lock.json
+npm install
