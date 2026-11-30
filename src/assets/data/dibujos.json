@@ -149,5 +149,13 @@
     "anyo": "2026",
     "edad": "3",
     "detalle": "Caragols i fantasme"
+  },
+  {
+    "id": 20,
+    "src": "dibujos/dibujo_1796030962917_0.jpg",
+    "persona": "Mateu",
+    "anyo": "2026",
+    "edad": "6",
+    "detalle": "Tot fet per ell, 100%"
   }
 ]
