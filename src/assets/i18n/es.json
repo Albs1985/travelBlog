@@ -558,6 +558,10 @@
     "mejor": "Mejor",
     "niveles": "Niveles",
     "jugarDeNuevo": "Jugar de Nuevo"
+  },
+  "archivos": {
+    "elegir": "Elegir archivos",
+    "ninguno": "Ningún archivo seleccionado",
+    "seleccionados": "{{ count }} archivos seleccionados"
   }
-
 }

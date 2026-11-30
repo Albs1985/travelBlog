@@ -557,5 +557,10 @@
     "mejor": "Millor",
     "niveles": "Nivells",
     "jugarDeNuevo": "Jugar de Nou"
+  },
+  "archivos": {
+    "elegir": "Triar fitxers",
+    "ninguno": "Cap fitxer seleccionat",
+    "seleccionados": "{{ count }} fitxers seleccionats"
   }
 }

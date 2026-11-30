@@ -5,9 +5,13 @@ import { FotoFavorita } from '../../interfaces/contenido.interface';
 import { FotoViaje } from '../../interfaces/viaje.interface';
 import { ContenidoService } from '../../services/contenido.service';
 import { FavoritosService, FotoFavoritaPendiente } from '../../services/favoritos.service';
-import { ViajerosService } from '../../services/viajeros.service';
 import { AutenticationService } from '../../services/autentication.service';
 import { filtrar } from '../../services/buscar.util';
+
+function aNumero(valor: unknown): number {
+  const n = Number(valor);
+  return Number.isFinite(n) ? n : 0;
+}
 
 @Component({
   selector: 'app-favoritos',
@@ -47,7 +51,10 @@ export class FavoritosComponent {
         f.personas ? f.personas.join(', ') : '',
         f.desc || ''
       ]);
-      const fotos = invertido ? [...filtradas].reverse() : filtradas;
+      const ordenadas = [...filtradas].sort(
+        (a, b) => aNumero(b.anyo) - aNumero(a.anyo) || aNumero((b as any).id) - aNumero((a as any).id)
+      );
+      const fotos = invertido ? [...ordenadas].reverse() : ordenadas;
       return {
         fotos,
         visor: fotos.map((f) => ({ src: f.src, desc: f.desc })) as unknown as FotoViaje[],
@@ -163,7 +170,7 @@ export class FavoritosComponent {
     }
   }
 
-  // 👈 NUEVO: Control de selección múltiple para borrado masivo
+  // Control de selección múltiple para borrado masivo
   seleccionadasParaBorrar: Set<string> = new Set();
   modoSeleccionMultiple = false;
 
@@ -194,9 +201,7 @@ export class FavoritosComponent {
     if (confirm(`¿Estás seguro de que deseas eliminar las ${this.seleccionadasParaBorrar.size} fotos seleccionadas?`)) {
       const srcsArray = Array.from(this.seleccionadasParaBorrar);
 
-      // Marcamos todas las seleccionadas en el set de eliminando
       srcsArray.forEach(src => this.idsEliminando.add(src));
-      const totalAEliminar = srcsArray.length;
 
       this.favoritosService.eliminarMultiplesFavoritos(srcsArray, this.githubToken).subscribe({
         next: () => {

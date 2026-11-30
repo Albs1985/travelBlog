@@ -19,6 +19,11 @@ export interface DibujoPendiente {
   detalle: string;
 }
 
+function aNumero(valor: unknown): number {
+  const n = Number(valor);
+  return Number.isFinite(n) ? n : 0;
+}
+
 @Component({
   selector: 'app-dibujos',
   templateUrl: './dibujos.component.html',
@@ -47,7 +52,10 @@ export class DibujosComponent {
     this.termino$,
   ]).pipe(
     map(([todos, termino]) => {
-      const dibujos = filtrar(todos, termino, (d) => [d.persona, d.anyo, d.edad, d.detalle]);
+      const filtrados = filtrar(todos, termino, (d) => [d.persona, d.anyo, d.edad, d.detalle]);
+      const dibujos = [...filtrados].sort(
+        (a, b) => aNumero(b.anyo) - aNumero(a.anyo) || aNumero(b.id) - aNumero(a.id)
+      );
       return {
         dibujos,
         fotos: dibujos.map((d) => ({ src: d.src, desc: d.detalle })) as unknown as FotoViaje[]
