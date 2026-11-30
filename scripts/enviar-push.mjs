@@ -68,7 +68,7 @@ if (tipo === 'frase') {
   if (sepIndex > 0) {
     const persona = titulo.slice(0, sepIndex).trim();
     const textoFrase = titulo.slice(sepIndex + 1).trim();
-    notificacionTitle = `Nueva frase · ${persona}`;
+    notificacionTitle = `Nova frase · ${persona}`;
     notificacionBody = recortar(textoFrase || cfg.cuerpo, 160);
   } else {
     notificacionBody = recortar(titulo || cfg.cuerpo, 160);
