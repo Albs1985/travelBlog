@@ -82,7 +82,7 @@ export class FrasesService {
       return frases;
     }).pipe(
       switchMap(() =>
-        this.push.dispararNotificacion(token, 'frase', nuevaFrase.persona || 'Frase nueva').pipe(
+        this.push.dispararNotificacion(token, 'frase', nuevaFrase.persona || ': ' || nuevaFrase.frase).pipe(
           catchError((err) => {
             console.warn('Frase guardada, pero falló el disparo de notificación push:', err);
             return of(null);
