@@ -79,7 +79,7 @@
 
         <header class="quote__top">
           <img class="quote__avatar"
-            [src]="frase.persona?.toLowerCase() === 'marina' ? 'assets/images/perfiles/fotoPerfilMarina.jpg' : 'assets/images/perfiles/fotoPerfilMateu.jpg'"
+            [src]="frase.persona.toLowerCase() === 'marina' ? 'assets/images/perfiles/fotoPerfilMarina.jpg' : 'assets/images/perfiles/fotoPerfilMateu.jpg'"
             [alt]="'Foto de ' + frase.persona" loading="lazy" (error)="$any($event.target).style.visibility = 'hidden'">
           <div class="quote__who">
             <span class="quote__label">{{ 'app.unaFraseDe' | translate }}</span>

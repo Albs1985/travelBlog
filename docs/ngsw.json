@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796053643414,
+  "timestamp": 1796054330386,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -16,7 +16,7 @@
         "/842.1be0372be134b2f4.js",
         "/favicon.ico",
         "/index.html",
-        "/main.d7593198a6f53035.js",
+        "/main.cae4a71db69a5eee.js",
         "/manifest.webmanifest",
         "/polyfills.452320ce2270ed2b.js",
         "/runtime.4d98cd02936d6bda.js",
@@ -369,8 +369,8 @@
     "/assets/icons/viajeros.png": "5d8e1d475d33a82dd29802df8276a712978bc6a5",
     "/assets/icons/viajes.png": "d06990a8bd0b1313a0594f76601819a1f9485380",
     "/favicon.ico": "22f6a4a3bcaafafb0254e0f2fa4ceb89e505e8b2",
-    "/index.html": "ce9a6b16dd4851e38ca21c76334ed9b2606f875c",
-    "/main.d7593198a6f53035.js": "2adbfaadc87b37b6721e91ac6686cbf78fb8102c",
+    "/index.html": "ad29be814219f9f13c6f0b06f12a35b1d4f6351e",
+    "/main.cae4a71db69a5eee.js": "3c23296d5db22d4fc7063da74d5d3147d300ba3b",
     "/manifest.webmanifest": "9fad5e608e35a0f31a180ddad870b7ee89b91da6",
     "/polyfills.452320ce2270ed2b.js": "7d92d89f4e13509bbd7700dfefdae399cd7d788a",
     "/runtime.4d98cd02936d6bda.js": "b744811bf88070ddddc9d39216cd61d3ed75b39d",

@@ -123,9 +123,9 @@
 
     <div class="stage">
       <svg class="hat" viewBox="0 0 80 50" aria-hidden="true"><path d="M8 40h64" stroke-width="6"/><path d="M22 40c0-16 7-28 18-28s18 12 18 28z"/><path d="M22 33h36" stroke-width="5"/></svg>
-      <img class="stage__img" [src]="impostorDescubierto?.avatar" [alt]="impostorDescubierto?.nombre">
+      <img class="stage__img" [src]="impostorDescubierto.avatar" [alt]="impostorDescubierto.nombre">
     </div>
-    <h3 class="stage__who">{{ 'intruso.elImpostorEra' | translate }} <strong>{{ impostorDescubierto?.nombre }}</strong>!</h3>
+    <h3 class="stage__who">{{ 'intruso.elImpostorEra' | translate }} <strong>{{ impostorDescubierto.nombre }}</strong>!</h3>
 
     <button type="button" class="btn start" (click)="reiniciarConfiguracion()">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg>
