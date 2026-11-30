@@ -75,6 +75,7 @@ export class FrasesService {
   }
 
   agregarFrase(nuevaFrase: Frase, token: string): Observable<any> {
+    const textoNotificacion = `${nuevaFrase.persona}: ${nuevaFrase.frase}`.trim();
     return this.modificarAmbosArchivos(token, `Añadir frase de ${nuevaFrase.persona}`, (frases) => {
       const maxId = frases.length > 0 ? Math.max(...frases.map(f => Number(f.id) || 0)) : 0;
       nuevaFrase.id = maxId + 1;
@@ -82,7 +83,7 @@ export class FrasesService {
       return frases;
     }).pipe(
       switchMap(() =>
-        this.push.dispararNotificacion(token, 'frase', nuevaFrase.persona || ': ' || nuevaFrase.frase).pipe(
+        this.push.dispararNotificacion(token, 'frase', textoNotificacion).pipe(
           catchError((err) => {
             console.warn('Frase guardada, pero falló el disparo de notificación push:', err);
             return of(null);

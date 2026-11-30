@@ -8,37 +8,37 @@ const rutaSrc = 'src/assets/push-subscriptions.json';
 
 const configTipo = {
   frase: {
-    etiqueta: 'Nueva frase',
-    cuerpo: 'Se han subido nuevas frases.',
+    etiqueta: 'Nova frase',
+    cuerpo: 'S’han pujat noves frases.',
     ruta: '/familia',
     query: 'seccion=frases'
   },
   fotos: {
-    etiqueta: 'Nuevas fotos',
-    cuerpo: 'Se han subido nuevas fotos familiares.',
+    etiqueta: 'Noves fotos',
+    cuerpo: 'S’han pujat noves fotos familiars.',
     ruta: '/fotos',
     query: 'filtro=galeria'
   },
   dibujo: {
-    etiqueta: 'Nuevo dibujo',
-    cuerpo: 'Se ha añadido un nuevo dibujo.',
+    etiqueta: 'Nou dibuix',
+    cuerpo: 'S’ha afegit un nou dibuix.',
     ruta: '/fotos',
     query: 'filtro=dibujos'
   },
   favorito: {
-    etiqueta: 'Nuevo favorito',
-    cuerpo: 'Se ha añadido una nueva foto favorita.',
+    etiqueta: 'Nou favorit',
+    cuerpo: 'S’ha afegit una nova foto favorita.',
     ruta: '/fotos',
     query: 'filtro=favoritos'
   },
   viaje: {
-    etiqueta: 'Nuevo viaje',
-    cuerpo: 'Se ha añadido un nuevo viaje al diario.',
+    etiqueta: 'Nou viatge',
+    cuerpo: 'S’ha afegit un nou viatge al diari.',
     ruta: '/viajes'
   },
   relato: {
-    etiqueta: 'Nuevo relato',
-    cuerpo: 'Hay un nuevo relato disponible para leer.',
+    etiqueta: 'Nou relat',
+    cuerpo: 'Hi ha un nou relat disponible per a llegir.',
     ruta: '/viajes'
   }
 };
@@ -57,10 +57,28 @@ const raw = await fs.readFile(rutaDocs, 'utf8');
 const parsed = JSON.parse(raw);
 const lista = Array.isArray(parsed.subscriptions) ? parsed.subscriptions : [];
 
+const recortar = (texto, max = 140) =>
+  texto.length > max ? `${texto.slice(0, max - 1).trim()}…` : texto;
+
+let notificacionTitle = `${cfg.etiqueta}: ${titulo}`;
+let notificacionBody = cfg.cuerpo;
+
+if (tipo === 'frase') {
+  const sepIndex = titulo.indexOf(':');
+  if (sepIndex > 0) {
+    const persona = titulo.slice(0, sepIndex).trim();
+    const textoFrase = titulo.slice(sepIndex + 1).trim();
+    notificacionTitle = `Nueva frase · ${persona}`;
+    notificacionBody = recortar(textoFrase || cfg.cuerpo, 160);
+  } else {
+    notificacionBody = recortar(titulo || cfg.cuerpo, 160);
+  }
+}
+
 const payload = JSON.stringify({
   notification: {
-    title: `${cfg.etiqueta}: ${titulo}`,
-    body: cfg.cuerpo,
+    title: notificacionTitle,
+    body: notificacionBody,
     icon: 'assets/icons/icon-192x192.png',
     badge: 'assets/icons/icon-72x72.png',
     data: {
