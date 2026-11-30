@@ -388,7 +388,10 @@
     "masFotos": "Més fotos",
     "resumenGlobal": "Resum Global",
     "paisesExplorados": "Països Explorats",
-    "aventurasTotales": "Aventures Totals"
+    "aventurasTotales": "Aventures Totals",
+    "anyosEnMapa": "Anys al mapa",
+    "destinosMasRepetidos": "Destins més repetits",
+    "masRutas": "Més rutes"
   },
   "favoritos": {
     "filtrado": "Any, persona, lloc, categoria...",

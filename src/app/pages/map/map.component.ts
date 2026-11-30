@@ -62,6 +62,11 @@ export class MapComponent implements OnInit, OnDestroy {
   dataGrafica: { country: string, visits: number }[] = [];
   tipoGrafico: string = 'barras';
 
+  paisFavorito: { nombre: string; visitas: number } | null = null;
+  rangoAnyos: string = '';
+  viajeroTop: { nombre: string; veces: number } | null = null;
+  topPaises: { country: string; visits: number }[] = [];
+
   totalPaisesVisitados: number = 0;
   totalVisitasGlobales: number = 0;
 
@@ -258,6 +263,46 @@ export class MapComponent implements OnInit, OnDestroy {
     this.dataGrafica = Object.entries(this.paisesVisitados).map(([country, visits]) => ({ country, visits }));
     this.totalPaisesVisitados = Object.keys(this.paisesVisitados).length;
     this.totalVisitasGlobales = Object.values(this.paisesVisitados).reduce((a, b) => a + b, 0);
+    this.topPaises = [...this.dataGrafica]
+      .sort((a, b) => b.visits - a.visits)
+      .slice(0, 4);
+
+    this.paisFavorito = this.topPaises[0]
+      ? { nombre: this.topPaises[0].country, visitas: this.topPaises[0].visits }
+      : null;
+
+    const anyos = localizaciones
+      .map((loc) => Number(loc.año))
+      .filter((n) => !Number.isNaN(n) && n > 0);
+
+    if (anyos.length > 0) {
+      const minAnyo = Math.min(...anyos);
+      const maxAnyo = Math.max(...anyos);
+      this.rangoAnyos = minAnyo === maxAnyo ? `${minAnyo}` : `${minAnyo} – ${maxAnyo}`;
+    } else {
+      this.rangoAnyos = '';
+    }
+
+    const conteoPersonas: Record<string, number> = {};
+    for (const loc of localizaciones) {
+      const raw = String(loc.personas ?? '').trim();
+      if (!raw || raw.toLowerCase() === 'todos') {
+        for (const nombre of this.commonService.nombresFamilia || []) {
+          const clave = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
+          conteoPersonas[clave] = (conteoPersonas[clave] ?? 0) + 1;
+        }
+      } else {
+        for (const parte of raw.split(',').map((s) => s.trim()).filter(Boolean)) {
+          const clave = parte.charAt(0).toUpperCase() + parte.slice(1).toLowerCase();
+          conteoPersonas[clave] = (conteoPersonas[clave] ?? 0) + 1;
+        }
+      }
+    }
+
+    const topPersonaEntry = Object.entries(conteoPersonas).sort((a, b) => b[1] - a[1])[0];
+    this.viajeroTop = topPersonaEntry
+      ? { nombre: topPersonaEntry[0], veces: topPersonaEntry[1] }
+      : null;
   }
 
   getFeature(loc: any): Feature<Point> {

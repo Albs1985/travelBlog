@@ -121,14 +121,72 @@
         <app-grafica [data]="dataGrafica" [tipoGrafico]="'barras'"></app-grafica>
       </div>
 
-      <div *ngIf="tipoGrafico === 'resumen'" class="stats-grid">
-        <div class="stat-box">
-          <span class="stat-box__value">{{ totalPaisesVisitados }}</span>
-          <span class="stat-box__label">{{ 'viaje.paisesExplorados' | translate }}</span>
+      <div *ngIf="tipoGrafico === 'resumen'" class="stats-showcase">
+        <div class="stats-grid">
+          <div class="stat-box stat-box--terra">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21s-7-5.686-7-11a7 7 0 0 1 14 0c0 5.314-7 11-7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <span class="stat-box__value">{{ totalPaisesVisitados }}</span>
+            </div>
+            <span class="stat-box__label">{{ 'viaje.paisesExplorados' | translate }}</span>
+          </div>
+
+          <div class="stat-box stat-box--sea">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 17l6-6 4 4 8-8"/>
+                <path d="M17 7h4v4"/>
+              </svg>
+              <span class="stat-box__value">{{ totalVisitasGlobales }}</span>
+            </div>
+            <span class="stat-box__label">{{ 'viaje.aventurasTotales' | translate }}</span>
+          </div>
+
+          <div class="stat-box" *ngIf="paisFavorito">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7L12 3z"/>
+              </svg>
+              <span class="stat-box__value stat-box__value--sm">{{ paisFavorito.nombre }}</span>
+            </div>
+            <span class="stat-box__label">{{ paisFavorito.visitas }} {{ paisFavorito.visitas === 1 ? ('viaje.destino' | translate) : ('viaje.destinos' | translate) }}</span>
+          </div>
+
+          <div class="stat-box" *ngIf="rangoAnyos">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+              <span class="stat-box__value stat-box__value--sm">{{ rangoAnyos }}</span>
+            </div>
+            <span class="stat-box__label">{{ 'viaje.anyosEnMapa' | translate }}</span>
+          </div>
         </div>
-        <div class="stat-box">
-          <span class="stat-box__value">{{ totalVisitasGlobales }}</span>
-          <span class="stat-box__label">{{ 'viaje.aventurasTotales' | translate }}</span>
+
+        <div class="top-countries" *ngIf="topPaises.length > 0">
+          <div class="top-countries__head">
+            <span class="top-countries__title">{{ 'viaje.destinosMasRepetidos' | translate }}</span>
+            <span class="top-countries__hint" *ngIf="viajeroTop">
+              {{ 'viaje.masRutas' | translate }}: {{ viajeroTop.nombre }} ({{ viajeroTop.veces }})
+            </span>
+          </div>
+
+          <div class="top-countries__list">
+            <div class="top-country-row" *ngFor="let item of topPaises">
+              <span class="top-country-row__name">{{ item.country }}</span>
+              <div class="top-country-row__bar-wrap">
+                <div
+                  class="top-country-row__bar"
+                  [style.width.%]="totalVisitasGlobales > 0 ? (item.visits / totalVisitasGlobales) * 100 : 0">
+                </div>
+              </div>
+              <span class="top-country-row__count">{{ item.visits }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
