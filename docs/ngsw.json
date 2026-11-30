@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1795782103164,
+  "timestamp": 1796032436457,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -11,15 +11,15 @@
         "ignoreVary": true
       },
       "urls": [
-        "/178.2c15df06cc47b31c.js",
-        "/250.ed498584c66046df.js",
-        "/456.5992838e6c18c6c6.js",
+        "/239.2ec937d11e4237c0.js",
+        "/627.26e0f869c1151271.js",
+        "/842.1be0372be134b2f4.js",
         "/favicon.ico",
         "/index.html",
-        "/main.cde58334fbb18796.js",
+        "/main.70df4c60fd9fce99.js",
         "/manifest.webmanifest",
-        "/polyfills.7b9aeaf5bd43b028.js",
-        "/runtime.de6663e7db7989b9.js",
+        "/polyfills.452320ce2270ed2b.js",
+        "/runtime.4d98cd02936d6bda.js",
         "/styles.021b70c7d56b3e06.css"
       ],
       "patterns": []
@@ -209,9 +209,9 @@
     }
   ],
   "hashTable": {
-    "/178.2c15df06cc47b31c.js": "f830df8249fb59903944cf124bea14faf0b5a32c",
-    "/250.ed498584c66046df.js": "e462c30e055e97aee7295972634e4fd5782b1e6c",
-    "/456.5992838e6c18c6c6.js": "ea395a9956a0e6cb28cb5f92c90052c259ecc8d7",
+    "/239.2ec937d11e4237c0.js": "7e516d9532ad77f97cc053ef7b821c68ec53d678",
+    "/627.26e0f869c1151271.js": "4e3d1bb09b53214c24fde941623f82453c999ba5",
+    "/842.1be0372be134b2f4.js": "d2164eafbe61fc91659d46f46d9ebbf3c5540771",
     "/assets/icons/add.png": "58ef4a6b8cafe93a689cf13fe47252df7a4bbf40",
     "/assets/icons/add2.png": "e0304c7441b3c433084000610541123ab071da6b",
     "/assets/icons/ahorcado.jpeg": "727bf228497322ae91a59bf99c002c21238008c4",
@@ -369,11 +369,11 @@
     "/assets/icons/viajeros.png": "5d8e1d475d33a82dd29802df8276a712978bc6a5",
     "/assets/icons/viajes.png": "d06990a8bd0b1313a0594f76601819a1f9485380",
     "/favicon.ico": "22f6a4a3bcaafafb0254e0f2fa4ceb89e505e8b2",
-    "/index.html": "d21c93baba4c132ec7f677a0b4b16a648b10fa96",
-    "/main.cde58334fbb18796.js": "7de33b1e14c78c67d4bb72e0ed1d8e97435ff050",
+    "/index.html": "69f47a808670d6d6c037fc6a087ff894253eb22d",
+    "/main.70df4c60fd9fce99.js": "5240ae35a9de44b741f11c37a20e575ccfe8ad5a",
     "/manifest.webmanifest": "9fad5e608e35a0f31a180ddad870b7ee89b91da6",
-    "/polyfills.7b9aeaf5bd43b028.js": "0095e1b0447e9296d32c9d40ba14cfbc3cc9cabc",
-    "/runtime.de6663e7db7989b9.js": "dbee1c0cb5de83e3093337b07eef27df4e3c8cb2",
+    "/polyfills.452320ce2270ed2b.js": "7d92d89f4e13509bbd7700dfefdae399cd7d788a",
+    "/runtime.4d98cd02936d6bda.js": "b744811bf88070ddddc9d39216cd61d3ed75b39d",
     "/styles.021b70c7d56b3e06.css": "05dc461c75f7e80ca2e6bcc789525e2a67afc027"
   },
   "navigationUrls": [
