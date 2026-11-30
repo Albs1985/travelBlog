@@ -27,6 +27,9 @@ jobs:
   enviar-notificaciones:
     runs-on: ubuntu-latest
     steps:
+      - name: Esperar a que GitHub Pages publique el cambio
+        run: sleep 240
+
       - name: Checkout repositorio
         uses: actions/checkout@v4
 

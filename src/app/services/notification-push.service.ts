@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { SwPush } from '@angular/service-worker';
+import { SwPush, SwUpdate } from '@angular/service-worker';
 import { firstValueFrom } from 'rxjs';
 
 export type TipoNovedadPush = 'frase' | 'fotos' | 'dibujo' | 'favorito' | 'viaje' | 'relato';
@@ -21,6 +21,7 @@ interface ArchivoSuscripciones {
 export class NotificationPushService {
   private http = inject(HttpClient);
   private swPush = inject(SwPush);
+  private swUpdate = inject(SwUpdate);
   private router = inject(Router);
 
   private readonly owner = 'Albs1985';
@@ -147,10 +148,23 @@ export class NotificationPushService {
       console.log('Push recibido en app:', payload);
     });
 
-    this.swPush.notificationClicks.subscribe(({ notification }) => {
+    this.swPush.notificationClicks.subscribe(async ({ notification }) => {
       const ruta = notification?.data?.ruta;
       if (ruta) {
-        this.router.navigateByUrl(ruta);
+        await this.router.navigateByUrl(ruta);
+      }
+
+      if (this.swUpdate.isEnabled) {
+        try {
+          const hayNueva = await this.swUpdate.checkForUpdate();
+          if (hayNueva) {
+            await this.swUpdate.activateUpdate();
+            document.location.reload();
+            return;
+          }
+        } catch (err) {
+          console.warn('No se pudo forzar actualización al abrir notificación:', err);
+        }
       }
     });
   }

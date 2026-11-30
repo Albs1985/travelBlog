@@ -44,8 +44,8 @@ const configTipo = {
 };
 
 const cfg = configTipo[tipo] || configTipo.fotos;
-const suffixQuery = cfg.query ? `?${cfg.query}` : '';
-const urlDestino = `./#${cfg.ruta}${suffixQuery}`;
+const rutaConQuery = cfg.query ? `${cfg.ruta}?${cfg.query}` : cfg.ruta;
+const urlDestino = `./#${rutaConQuery}`;
 
 setVapidDetails(
   process.env.VAPID_SUBJECT,
@@ -65,8 +65,9 @@ const payload = JSON.stringify({
     badge: 'assets/icons/icon-72x72.png',
     data: {
       tipo,
-      ruta: cfg.ruta,
-      query: cfg.query || null,
+      ruta: rutaConQuery,
+      seccion: cfg.query?.startsWith('seccion=') ? cfg.query.replace('seccion=', '') : null,
+      filtro: cfg.query?.startsWith('filtro=') ? cfg.query.replace('filtro=', '') : null,
       onActionClick: {
         default: {
           operation: 'openWindow',
