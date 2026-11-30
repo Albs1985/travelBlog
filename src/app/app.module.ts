@@ -94,7 +94,7 @@ import { ServiceWorkerModule } from '@angular/service-worker';
     BrowserModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000'
+      registrationStrategy: 'registerImmediately'
     }),
     NgxPaginationModule,
     AppRoutingModule,
