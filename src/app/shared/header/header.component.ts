@@ -93,16 +93,49 @@ export class HeaderComponent {
     this.refrescando = true;
 
     try {
-      this.contenidoService.cache.clear();
+      // 1. Limpiar caché en memoria de la app
+      this.contenidoService.cache?.clear();
 
+      // 2. Intentar activar actualización pendiente vía SwUpdate
       if (this.swUpdate.isEnabled) {
         const hayNueva = await this.swUpdate.checkForUpdate();
         if (hayNueva) {
           await this.swUpdate.activateUpdate();
         }
       }
+
+      // 3. Borrar todas las cachés del navegador / Service Worker (Cache Storage)
+      if ('caches' in window) {
+        const nombresCache = await caches.keys();
+        await Promise.all(nombresCache.map((nombre) => caches.delete(nombre)));
+      }
+
+      // 4. Borrar bases de datos IndexedDB (sin tocar localStorage ni sessionStorage)
+      if ('indexedDB' in window && typeof indexedDB.databases === 'function') {
+        const dbs = await indexedDB.databases();
+        await Promise.all(
+          dbs
+            .map((db) => db.name)
+            .filter((name): name is string => Boolean(name))
+            .map(
+              (name) =>
+                new Promise<void>((resolve) => {
+                  const req = indexedDB.deleteDatabase(name);
+                  req.onsuccess = () => resolve();
+                  req.onerror = () => resolve();
+                  req.onblocked = () => resolve();
+                })
+            )
+        );
+      }
+
+      // 5. Desregistrar Service Workers activos para forzar un arranque limpio al recargar
+      if ('serviceWorker' in navigator) {
+        const registros = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registros.map((reg) => reg.unregister()));
+      }
     } catch (err) {
-      console.warn('Error al comprobar actualización antes de refrescar:', err);
+      console.warn('Error al limpiar cachés antes de refrescar:', err);
     } finally {
       document.location.reload();
     }
