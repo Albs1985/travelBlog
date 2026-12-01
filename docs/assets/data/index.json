@@ -1327,34 +1327,6 @@
       ],
       "numFotos": 15,
       "anterior": "2025-08-15_Formigal",
-      "siguiente": "2026-06-29_Jueirir"
-    },
-    {
-      "id": "2026-06-29_Jueirir",
-      "archivo": "2026-06-29-Jueirir",
-      "anyo": 2026,
-      "fechaInicio": "2026-06-29",
-      "fechaFin": "2026-06-29",
-      "diaInicio": "29",
-      "mesInicio": "06",
-      "diaFin": "29",
-      "mesFin": "06",
-      "destino": "Jueirir",
-      "categoria": "Playa",
-      "provincia": "Alalal",
-      "pais": "España",
-      "precio": 0,
-      "estancia": "Caravana",
-      "tipoEstancia": "Airbnb",
-      "transporte": [],
-      "personas": [],
-      "portada": "2026/jueirirPrincipal.jpg",
-      "fotos": [
-        "2026/jueirir1.jpg",
-        "2026/jueirir2.jpg"
-      ],
-      "numFotos": 2,
-      "anterior": "2026-06-29_Isla Tabarca",
       "siguiente": ""
     }
   ]
