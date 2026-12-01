@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { SwPush, SwUpdate } from '@angular/service-worker';
 import { firstValueFrom, take } from 'rxjs';
 import { ViajesService } from './viajes.service';
+import { ContenidoService } from './contenido.service';
 
 export type TipoNovedadPush = 'frase' | 'fotos' | 'dibujo' | 'favorito' | 'viaje' | 'relato';
 
@@ -25,6 +26,7 @@ export class NotificationPushService {
   private swUpdate = inject(SwUpdate);
   private router = inject(Router);
   private viajesService = inject(ViajesService);
+  private contenidoService = inject(ContenidoService);
 
   private readonly owner = 'Albs1985';
   private readonly repo = 'travelBlog';
@@ -163,13 +165,18 @@ export class NotificationPushService {
     });
 
     this.swPush.notificationClicks.subscribe(async ({ notification }) => {
-      const ruta: string | undefined = notification?.data?.ruta;
-      const destinoHash = ruta ? (ruta.startsWith('#') ? ruta : `#${ruta}`) : '';
+      const rutaCompleta: string | undefined = notification?.data?.ruta;
 
       try {
+        // 1. Invalidar cachés en memoria de contenido y viajes
+        this.contenidoService.invalidarTodo();
         this.viajesService.invalidarCache();
-        await firstValueFrom(this.viajesService.recargarIndice().pipe(take(1)));
 
+        if (!rutaCompleta || rutaCompleta.startsWith('/viaje/') || rutaCompleta.startsWith('/viajes')) {
+          await firstValueFrom(this.viajesService.recargarIndice().pipe(take(1)));
+        }
+
+        // 2. Limpiar Cache Storage para forzar red fresca en el siguiente request
         if ('caches' in window) {
           const nombres = await caches.keys();
           await Promise.all(nombres.map((n) => caches.delete(n)));
@@ -178,14 +185,28 @@ export class NotificationPushService {
         console.warn('Error refrescando datos al pulsar notificación:', err);
       }
 
-      if (destinoHash) {
-        // Asegura que la URL tenga el hash del viaje antes de recargar o navegar
+      // 3. Navegar a la ruta (soportando query params como ?seccion=frases o ?filtro=dibujos)
+      if (rutaCompleta) {
+        const [pathname, queryString] = rutaCompleta.split('?');
+        const destinoHash = rutaCompleta.startsWith('#') ? rutaCompleta : `#${rutaCompleta}`;
+
         if (window.location.hash !== destinoHash) {
           window.location.hash = destinoHash;
         }
-        await this.router.navigateByUrl(ruta!);
+
+        if (queryString) {
+          const params = new URLSearchParams(queryString);
+          const queryParams: Record<string, string> = {};
+          params.forEach((value, key) => {
+            queryParams[key] = value;
+          });
+          await this.router.navigate([pathname], { queryParams });
+        } else {
+          await this.router.navigateByUrl(pathname);
+        }
       }
 
+      // 4. Si hay versión nueva de la PWA/SW, activarla y recargar ya en la ruta de destino
       if (this.swUpdate.isEnabled) {
         try {
           const hayNueva = await this.swUpdate.checkForUpdate();

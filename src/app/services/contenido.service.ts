@@ -22,6 +22,9 @@ export class ContenidoService {
     // Al borrarlo del Map, obligamos a que la próxima petición vuelva a hacer un GET real
     this.cache.delete(`${nombre}.json`);
   }
+  invalidarTodo(): void {
+    this.cache.clear();
+  }
 
   private cargar<T>(archivo: string, valorSiFalla: T): Observable<T> {
     let obs = this.cache.get(archivo);
