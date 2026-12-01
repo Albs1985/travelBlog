@@ -15,15 +15,7 @@ export class ViajesService {
   private readonly base = 'assets/data/';
   private readonly detalles = new Map<string, Observable<Viaje | undefined>>();
 
-  private readonly indice$: Observable<IndiceViajes | undefined> = this.http
-    .get<IndiceViajes>(this.base + 'index.json')
-    .pipe(
-      catchError((err) => {
-        console.error('No se pudo cargar el índice de viajes', err);
-        return of(undefined);
-      }),
-      shareReplay({ bufferSize: 1, refCount: false })
-    );
+  private indice$: Observable<IndiceViajes | undefined> = this.crearIndiceObservable();
 
   /** Todos los viajes en orden cronológico (del más antiguo al más reciente). */
   readonly viajes$: Observable<ViajeResumen[]> = this.indice$.pipe(map((i) => i?.viajes ?? []));
@@ -66,15 +58,24 @@ export class ViajesService {
     );
   }
 
-  /** Un viaje completo por su id (fechaInicio_destino). `undefined` si no existe o no se pudo cargar. */
+  /** Un viaje completo por su id (fechaInicio_destino). Si no está en caché, reintenta recargando index.json. */
   viaje(id: string): Observable<Viaje | undefined> {
     let detalle$ = this.detalles.get(id);
     if (!detalle$) {
       detalle$ = this.indice$.pipe(
-        map((i) => i?.viajes.find((v) => v.id === id)),
+        switchMap((i) => {
+          const encontrado = i?.viajes.find((v) => v.id === id);
+          if (encontrado) {
+            return of(encontrado);
+          }
+          // Respaldo: si no estaba en el índice en memoria, recargamos index.json una vez
+          return this.recargarIndice().pipe(
+            map((nuevoIndice) => nuevoIndice?.viajes.find((v) => v.id === id))
+          );
+        }),
         switchMap((resumen) =>
           resumen
-            ? this.http.get<Viaje>(`${this.base}viajes/${resumen.archivo}.json`).pipe(
+            ? this.http.get<Viaje>(`${this.base}viajes/${resumen.archivo}.json?t=${Date.now()}`).pipe(
                 catchError((err) => {
                   console.error(`No se pudo cargar el viaje ${id}`, err);
                   return of(undefined);
@@ -87,5 +88,34 @@ export class ViajesService {
       this.detalles.set(id, detalle$);
     }
     return detalle$;
+  }
+
+
+  private crearIndiceObservable(): Observable<IndiceViajes | undefined> {
+    return this.http
+      .get<IndiceViajes>(`${this.base}index.json?t=${Date.now()}`)
+      .pipe(
+        catchError((err) => {
+          console.error('No se pudo cargar el índice de viajes', err);
+          return of(undefined);
+        }),
+        shareReplay({ bufferSize: 1, refCount: false })
+      );
+  }
+
+  /** Fuerza una nueva descarga de `index.json` y limpia la caché de detalles cargados. */
+  recargarIndice(): Observable<IndiceViajes | undefined> {
+    this.detalles.clear();
+    this.indice$ = this.crearIndiceObservable();
+    return this.indice$;
+  }
+
+  /** Invalida el detalle de un viaje concreto o todo el caché de viajes. */
+  invalidarCache(idViaje?: string): void {
+    if (idViaje) {
+      this.detalles.delete(idViaje);
+    } else {
+      this.detalles.clear();
+    }
   }
 }

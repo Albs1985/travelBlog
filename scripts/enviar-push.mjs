@@ -44,7 +44,9 @@ const configTipo = {
 };
 
 const cfg = configTipo[tipo] || configTipo.fotos;
-const rutaConQuery = cfg.query ? `${cfg.ruta}?${cfg.query}` : cfg.ruta;
+const rutaPersonalizada = (process.env.RUTA_DESTINO || '').trim();
+const rutaBase = rutaPersonalizada || cfg.ruta;
+const rutaConQuery = !rutaPersonalizada && cfg.query ? `${rutaBase}?${cfg.query}` : rutaBase;
 const urlDestino = `./#${rutaConQuery}`;
 
 setVapidDetails(

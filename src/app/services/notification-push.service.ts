@@ -2,7 +2,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { SwPush, SwUpdate } from '@angular/service-worker';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, take } from 'rxjs';
+import { ViajesService } from './viajes.service';
 
 export type TipoNovedadPush = 'frase' | 'fotos' | 'dibujo' | 'favorito' | 'viaje' | 'relato';
 
@@ -23,6 +24,7 @@ export class NotificationPushService {
   private swPush = inject(SwPush);
   private swUpdate = inject(SwUpdate);
   private router = inject(Router);
+  private viajesService = inject(ViajesService);
 
   private readonly owner = 'Albs1985';
   private readonly repo = 'travelBlog';
@@ -33,7 +35,12 @@ export class NotificationPushService {
   // private readonly rutaArchivo = 'docs/assets/push-subscriptions.json';
   private readonly storageDeviceIdKey = 'familia_push_device_id';
 
-  dispararNotificacion(token: string, tipo: TipoNovedadPush, titulo: string) {
+  dispararNotificacion(
+    token: string,
+    tipo: TipoNovedadPush,
+    titulo: string,
+    rutaDestino?: string
+  ) {
     const url = `https://api.github.com/repos/${this.owner}/${this.repo}/actions/workflows/${this.workflowFile}/dispatches`;
 
     const headers = new HttpHeaders({
@@ -49,6 +56,7 @@ export class NotificationPushService {
         tipo,
         titulo,
         origen_id: origenId,
+        ...(rutaDestino ? { ruta: rutaDestino } : {}),
       },
     };
 
@@ -155,9 +163,22 @@ export class NotificationPushService {
     });
 
     this.swPush.notificationClicks.subscribe(async ({ notification }) => {
-      const ruta = notification?.data?.ruta;
+      const ruta: string | undefined = notification?.data?.ruta;
+
       if (ruta) {
-        await this.router.navigateByUrl(ruta);
+        if (ruta.startsWith('/viaje/')) {
+          const idViaje = decodeURIComponent(ruta.replace('/viaje/', ''));
+          try {
+            const viajeEncontrado = await firstValueFrom(
+              this.viajesService.viaje(idViaje).pipe(take(1))
+            );
+            await this.router.navigateByUrl(viajeEncontrado ? ruta : '/viajes');
+          } catch {
+            await this.router.navigateByUrl('/viajes');
+          }
+        } else {
+          await this.router.navigateByUrl(ruta);
+        }
       }
 
       if (this.swUpdate.isEnabled) {
@@ -165,8 +186,9 @@ export class NotificationPushService {
           const hayNueva = await this.swUpdate.checkForUpdate();
           if (hayNueva) {
             await this.swUpdate.activateUpdate();
-            document.location.reload();
-            return;
+            if (!ruta) {
+              document.location.reload();
+            }
           }
         } catch (err) {
           console.warn('No se pudo forzar actualización al abrir notificación:', err);

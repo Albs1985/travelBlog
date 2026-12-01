@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { take } from 'rxjs/operators';
+import { catchError, switchMap, take, tap } from 'rxjs/operators';
 import { ViajesService } from '../../services/viajes.service';
 import { GithubViajesService, FotoParaSubir } from '../../services/github-viajes.service';
 import { CommonService } from '../../services/common.service';
 import { Bloque, Texto, Viaje, ViajeResumen } from '../../interfaces/viaje.interface';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NotificationPushService } from 'src/app/services/notification-push.service';
+import { of } from 'rxjs';
+import { AutenticationService } from 'src/app/services/autentication.service';
 
 interface FotoGaleriaItem {
   file: File;
@@ -142,7 +145,9 @@ export class NuevoViajeComponent implements OnInit {
     private router: Router,
     private viajesService: ViajesService,
     private githubViajesService: GithubViajesService,
-    private commonService: CommonService
+    private commonService: CommonService,
+    private notificationPushService: NotificationPushService,
+    private auth: AutenticationService
   ) {}
 
   ngOnInit(): void {
@@ -643,18 +648,55 @@ export class NuevoViajeComponent implements OnInit {
           this.mensajeEstado = estado;
         });
 
-    peticion$.subscribe({
-      next: () => {
-        this.guardando = false;
-        this.mensajeEstado = this.modoEdicion
-          ? `Cambios del viaje "${viaje.destino}" guardados en ${viaje.archivo}.json.`
-          : `Viaje "${viaje.destino}" publicado como ${this.nombreArchivoBase}.json y viaje anterior actualizado.`;
-      },
-      error: (err) => {
-        this.guardando = false;
-        this.mensajeError = err?.message || 'Error al guardar el viaje en GitHub.';
-      },
-    });
+    peticion$
+      .pipe(
+        tap(() => {
+          this.viajesService.invalidarCache(viaje.id);
+          this.viajesService.recargarIndice().pipe(take(1)).subscribe((indice) => {
+            const lista = indice?.viajes ?? [];
+            if (lista.length > 0) {
+              this.ultimoViajeResumen = lista[lista.length - 1];
+            }
+          });
+        }),
+        switchMap(() => {
+          if (this.modoEdicion) {
+            return of(null);
+          }
+
+          const token = (
+            this.auth.obtenerTokenGithub() ||
+            localStorage.getItem('gh_travel_token') ||
+            ''
+          ).trim();
+
+          if (!token) {
+            return of(null);
+          }
+
+          const rutaViaje = `/viaje/${encodeURIComponent(viaje.id)}`;
+          return this.notificationPushService
+            .dispararNotificacion(token, 'viaje', viaje.destino, rutaViaje)
+            .pipe(
+              catchError((err) => {
+                console.warn('Viaje publicado, pero falló el disparo de notificación push:', err);
+                return of(null);
+              })
+            );
+        })
+      )
+      .subscribe({
+        next: () => {
+          this.guardando = false;
+          this.mensajeEstado = this.modoEdicion
+            ? `Cambios del viaje "${viaje.destino}" guardados en ${viaje.archivo}.json.`
+            : `Viaje "${viaje.destino}" publicado como ${this.nombreArchivoBase}.json y viaje anterior actualizado.`;
+        },
+        error: (err) => {
+          this.guardando = false;
+          this.mensajeError = err?.message || 'Error al guardar el viaje en GitHub.';
+        },
+      });
   }
 
   private cargarViajeExistente(viaje: Viaje): void {
