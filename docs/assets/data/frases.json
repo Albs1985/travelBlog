@@ -313,5 +313,33 @@
     "fecha": "2023",
     "frase": "Mamá Serrador",
     "explicacion": "Quan Alba va anar a per Mateu en l'escola d'estiu, i tenía que portar el dni"
+  },
+  {
+    "id": 46,
+    "persona": "Marina",
+    "fecha": "2026",
+    "frase": "Destista",
+    "explicacion": "Dentista, li costa molt a Marina dir-ho"
+  },
+  {
+    "id": 47,
+    "persona": "Marina",
+    "fecha": "2026",
+    "frase": "Peixo, calaixo...",
+    "explicacion": "Tot ho acaba en O"
+  },
+  {
+    "id": 48,
+    "persona": "Marina",
+    "fecha": "2026",
+    "frase": "Ara anem al llit, i tu me mantes",
+    "explicacion": "Per a dir que li poses la manta"
+  },
+  {
+    "id": 49,
+    "persona": "Marina",
+    "fecha": "2026",
+    "frase": "Vaig a gomitar",
+    "explicacion": "He gomitat en una bossa"
   }
 ]

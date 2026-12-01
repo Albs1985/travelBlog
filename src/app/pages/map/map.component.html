@@ -1,152 +1,195 @@
-<div class="apodos-wrapper">
+<div class="map-page">
 
-  <!-- Cabecera Hero Editorial -->
-  <header class="apodos-hero-header">
-    <div class="hero-content">
-      <h2 class="titulo animated fadeInDown">
-        <img src="assets/icons/mapa.png" alt="" class="iconosImgFav5 animated rollIn">
-        <span>{{ 'app.tituloMapa' | translate }}</span>
-      </h2>
-      <div class="subtitulos-group animated fadeIn">
-        <h3 class="subTitulo">
-          <img src="assets/icons/viajarMundo.png" alt="" class="iconosImgFav animated rollIn">
-          <span>{{ 'app.subtituloMapa1' | translate }}</span>
-        </h3>
-      </div>
-    </div>
-  </header>
-
-  <app-toolbar
-    [volverLink]="'/principal'"
-    [mostrarBotonNuevo]="false"
-    [mostrarBotonConfig]="false">
-  </app-toolbar>
-
-  <!-- Spinner de Carga -->
-  <div *ngIf="(servicioLocalizaciones.cargandoLocalizaciones$ | async) === true" class="spinner-container-creative">
-    <div class="spinner-ring"></div>
-    <span>{{ 'app.cargando' | translate}}</span>
+  <div *ngIf="(servicioLocalizaciones.cargandoLocalizaciones$ | async) === true" class="loader">
+    <div class="loader__ring"></div>
+    <span>{{ 'app.cargando' | translate }}</span>
   </div>
 
-  <!-- Contenedor del Mapa (Vista Satélite por defecto) -->
-  <div class="contenedor-mapa-glass animated fadeInUp">
-    <div id="map" class="map-modern">
+  <div class="map-card surface">
+    <div id="map" class="map-canvas">
 
-      <!-- Buscador Flotante Estilizado -->
-      <div class="buscador-modern">
-        <form (submit)="buscar(); $event.preventDefault()">
+      <div class="map-search">
+        <form class="map-search__form" (submit)="buscar(); $event.preventDefault()">
           <input
             type="text"
+            class="map-search__input"
             placeholder="{{ 'app.frasesFiltrado' | translate }}"
             [(ngModel)]="filtro"
             (ngModelChange)="buscar()"
             name="filtro">
-          <button *ngIf="filtro" type="button" class="btn-limpiar-filtro" (click)="limpiarFiltro()" title="Limpiar">
-            ✕
+          <button
+            *ngIf="filtro"
+            type="button"
+            class="map-search__clear"
+            (click)="limpiarFiltro()"
+            aria-label="Limpiar"
+            title="Limpiar">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
           </button>
-          <button type="submit" class="btn-buscar-ubi" title="Buscar">
-            <img src="assets/icons/buscarUbi.png" alt="" class="iconSearch">
+          <button type="submit" class="map-search__submit" aria-label="Buscar" title="Buscar">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
           </button>
         </form>
       </div>
 
-      <!-- Botón Centrar Mapa -->
-      <button type="button" class="buttonCentrar-modern" (click)="centrarMapa()" title="Centrar mapa">
-        <img src="assets/icons/casa2.png" alt="" class="iconoCasa animated rollIn">
+      <button
+        type="button"
+        class="round-btn round-btn--glass map-center-btn"
+        (click)="centrarMapa()"
+        aria-label="Centrar mapa"
+        title="Centrar mapa">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
       </button>
 
-      <!-- Badge inferior con total de pines mostrados -->
-      <div class="map-counter-badge" *ngIf="totalMostrados > 0">
-        📍 {{ totalMostrados }} {{ totalMostrados === 1 ? 'destino' : 'destinos' }}
+      <div class="map-counter" *ngIf="totalMostrados > 0">
+        <svg class="ic map-counter__ic" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7-5.686-7-11a7 7 0 0 1 14 0c0 5.314-7 11-7 11z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span>{{ totalMostrados }} {{ totalMostrados === 1 ? ('viaje.destino' | translate) : ('viaje.destinos' | translate) }}</span>
       </div>
 
     </div>
   </div>
 
-  <!-- Popover Superpuesto Ajustado al Contenido -->
-  <div *ngIf="detalleSeleccionado as d" class="popover-backdrop" (click)="cerrarPopover()">
-    <div class="travel-popup-card" (click)="$event.stopPropagation()">
-      <div class="popup-top-banner">
-        <span class="popup-tag">📍 {{ d.pais }}</span>
-        <span class="popup-year">🗓️ {{ d.anyo }}</span>
-        <button type="button" class="popup-close-btn" (click)="cerrarPopover()" aria-label="Cerrar" title="Cerrar">✕</button>
+  <div *ngIf="detalleSeleccionado as d" class="map-popover" (click)="cerrarPopover()">
+    <div class="map-popover__card" (click)="$event.stopPropagation()">
+      <div class="map-popover__head">
+        <div class="map-detail__meta">
+          <span class="pill pill--terra">{{ d.pais }}</span>
+          <span class="pill" *ngIf="d.anyo">{{ d.anyo }}</span>
+        </div>
+        <button type="button" class="round-btn" (click)="cerrarPopover()" aria-label="Cerrar" title="Cerrar">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
 
-      <div class="popup-card-content">
-        <div class="popup-travelers-grid">
-          <div class="viajero-chip" *ngFor="let v of d.viajeros">
-            <img
-              [src]="v.foto"
-              [alt]="v.nombre"
-              class="viajero-avatar"
-              loading="lazy"
-              (error)="ocultarFotoPerfil($event)">
-            <div class="viajero-info">
-              <span class="viajero-nombre">{{ v.nombre }}</span>
-              <span class="viajero-edad" *ngIf="v.edad !== null">{{ v.edad }} {{ v.edad === 1 ? 'año' : 'años' }}</span>
-            </div>
+      <div class="map-detail__travelers">
+        <div class="traveler-item" *ngFor="let v of d.viajeros">
+          <img
+            [src]="v.foto"
+            [alt]="v.nombre"
+            class="traveler-item__avatar"
+            loading="lazy"
+            (error)="ocultarFotoPerfil($event)">
+          <div class="traveler-item__info">
+            <span class="traveler-item__name">{{ v.nombre }}</span>
+            <span class="traveler-item__age" *ngIf="v.edad !== null">{{ v.edad }} {{ v.edad === 1 ? 'año' : 'años' }}</span>
           </div>
         </div>
-
-        <p class="popup-desc" *ngIf="d.descripcion">{{ d.descripcion }}</p>
       </div>
+
+      <p class="map-detail__desc" *ngIf="d.descripcion">{{ d.descripcion }}</p>
     </div>
   </div>
 
-  <!-- Sección de Gráficas y Estadísticas -->
-  <div class="grafica-section-container animated fadeInUp">
+  <section class="map-stats">
+    <div class="sec-head">
+      <div class="sec-head__text">
+        <h2 class="sec-title">{{ 'app.graficaDetalle' | translate }}</h2>
+      </div>
 
-    <div class="grafica-header-title">
-      <h2 class="titulo-grafica">
-        <img src="assets/icons/viajarMundo.png" alt="" class="iconosImgFav animated rollIn">
-        <span>{{ 'app.graficaDetalle' | translate }}</span>
-      </h2>
-
-      <!-- Selector de Gráficos (Pestañas) -->
-      <div class="graficos-tabs">
-        <button [class.active]="tipoGrafico === 'barras'" (click)="cambiaGrafico('barras')" class="tab-btn">
-          📊 {{ 'app.graficoBarras' | translate }}
+      <div class="segmented" role="tablist">
+        <button
+          type="button"
+          class="segmented__btn"
+          [class.is-active]="tipoGrafico === 'barras'"
+          (click)="cambiaGrafico('barras')">
+          {{ 'app.graficoBarras' | translate }}
         </button>
-        <button [class.active]="tipoGrafico === 'resumen'" (click)="cambiaGrafico('resumen')" class="tab-btn">
-          🌍 Resumen Global
+        <button
+          type="button"
+          class="segmented__btn"
+          [class.is-active]="tipoGrafico === 'resumen'"
+          (click)="cambiaGrafico('resumen')">
+          {{ 'viaje.resumenGlobal' | translate }}
         </button>
       </div>
     </div>
 
-    <!-- Contenido de las Gráficas -->
-    <div *ngIf="(finCargaPaises | async) === true" class="grafica-card-wrapper">
-
-      <!-- Gráfica de Barras Estilizada -->
-      <div *ngIf="tipoGrafico === 'barras'" class="chart-box animated fadeIn">
+    <div *ngIf="(finCargaPaises | async) === true" class="surface map-stats__body">
+      <div *ngIf="tipoGrafico === 'barras'">
         <app-grafica [data]="dataGrafica" [tipoGrafico]="'barras'"></app-grafica>
       </div>
 
-      <!-- Tarjeta de Estadísticas Globales -->
-      <div *ngIf="tipoGrafico === 'resumen'" class="stats-hero-grid animated fadeIn">
-        <div class="stat-pill-card">
-          <span class="stat-number">✈️ {{ totalPaisesVisitados }}</span>
-          <span class="stat-label">Países Explorados</span>
+      <div *ngIf="tipoGrafico === 'resumen'" class="stats-showcase">
+        <div class="stats-grid">
+          <div class="stat-box stat-box--terra">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21s-7-5.686-7-11a7 7 0 0 1 14 0c0 5.314-7 11-7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <span class="stat-box__value">{{ totalPaisesVisitados }}</span>
+            </div>
+            <span class="stat-box__label">{{ 'viaje.paisesExplorados' | translate }}</span>
+          </div>
+
+          <div class="stat-box stat-box--sea">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 17l6-6 4 4 8-8"/>
+                <path d="M17 7h4v4"/>
+              </svg>
+              <span class="stat-box__value">{{ totalVisitasGlobales }}</span>
+            </div>
+            <span class="stat-box__label">{{ 'viaje.aventurasTotales' | translate }}</span>
+          </div>
+
+          <div class="stat-box" *ngIf="paisFavorito">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7L12 3z"/>
+              </svg>
+              <span class="stat-box__value stat-box__value--sm">{{ paisFavorito.nombre }}</span>
+            </div>
+            <span class="stat-box__label">{{ paisFavorito.visitas }} {{ paisFavorito.visitas === 1 ? ('viaje.destino' | translate) : ('viaje.destinos' | translate) }}</span>
+          </div>
+
+          <div class="stat-box" *ngIf="rangoAnyos">
+            <div class="stat-box__top">
+              <svg class="stat-box__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+              <span class="stat-box__value stat-box__value--sm">{{ rangoAnyos }}</span>
+            </div>
+            <span class="stat-box__label">{{ 'viaje.anyosEnMapa' | translate }}</span>
+          </div>
         </div>
-        <div class="stat-pill-card">
-          <span class="stat-number">📸 {{ totalVisitasGlobales }}</span>
-          <span class="stat-label">Aventuras Totales</span>
-        </div>
-        <div class="stat-pill-card">
-          <span class="stat-number">👨‍👩‍👧‍👦 Activa</span>
-          <span class="stat-label">Familia Viajera</span>
+
+        <div class="top-countries" *ngIf="topPaises.length > 0">
+          <div class="top-countries__head">
+            <span class="top-countries__title">{{ 'viaje.destinosMasRepetidos' | translate }}</span>
+            <span class="top-countries__hint" *ngIf="viajeroTop">
+              {{ 'viaje.masRutas' | translate }}: {{ viajeroTop.nombre }} ({{ viajeroTop.veces }})
+            </span>
+          </div>
+
+          <div class="top-countries__list">
+            <div class="top-country-row" *ngFor="let item of topPaises">
+              <span class="top-country-row__name">{{ item.country }}</span>
+              <div class="top-country-row__bar-wrap">
+                <div
+                  class="top-country-row__bar"
+                  [style.width.%]="totalVisitasGlobales > 0 ? (item.visits / totalVisitasGlobales) * 100 : 0">
+                </div>
+              </div>
+              <span class="top-country-row__count">{{ item.visits }}</span>
+            </div>
+          </div>
         </div>
       </div>
-
     </div>
-
-  </div>
-
-  <!-- Botón Volver Inferior -->
-  <div class="footer-back-wrapper">
-    <a routerLink="/principal" class="btn-volver-pill">
-      <img src="assets/icons/flechaAtras.png" loading="lazy" class="animated fadeIn iconoFlecha">
-      <span>{{ 'viaje.volver' | translate}}</span>
-    </a>
-  </div>
+  </section>
 
 </div>

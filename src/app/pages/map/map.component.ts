@@ -1,4 +1,4 @@
-import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit } from '@angular/core';
 import Map from 'ol/Map';
 import View from 'ol/View';
 import { Cluster, Vector as VectorSource, XYZ } from 'ol/source';
@@ -8,7 +8,6 @@ import { Feature } from 'ol';
 import { Point } from 'ol/geom';
 import { fromLonLat } from 'ol/proj';
 import Style from 'ol/style/Style';
-import Icon from 'ol/style/Icon';
 import CircleStyle from 'ol/style/Circle';
 import Fill from 'ol/style/Fill';
 import Stroke from 'ol/style/Stroke';
@@ -63,13 +62,19 @@ export class MapComponent implements OnInit, OnDestroy {
   dataGrafica: { country: string, visits: number }[] = [];
   tipoGrafico: string = 'barras';
 
+  paisFavorito: { nombre: string; visitas: number } | null = null;
+  rangoAnyos: string = '';
+  viajeroTop: { nombre: string; veces: number } | null = null;
+  topPaises: { country: string; visits: number }[] = [];
+
   totalPaisesVisitados: number = 0;
   totalVisitasGlobales: number = 0;
 
   constructor(
     public servicioLocalizaciones: LocalizacionesService,
     private commonService: CommonService,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    private cdr: ChangeDetectorRef
   ) {
     this.coordenadasIniciales = [0, 0];
   }
@@ -126,7 +131,7 @@ export class MapComponent implements OnInit, OnDestroy {
           const hit = this.map!.forEachFeatureAtPixel(
             event.pixel,
             (feature) => feature,
-            { hitTolerance: 14 }
+            { hitTolerance: 24 }
           );
 
           if (!hit) {
@@ -134,31 +139,40 @@ export class MapComponent implements OnInit, OnDestroy {
           }
 
           this.ngZone.run(() => {
-            const miembros: Feature<Point>[] = hit.get('features') ?? [];
-            if (miembros.length > 1) {
-              const geom = hit.getGeometry() as Point;
-              const vista = this.map!.getView();
-              const zoomActual = vista.getZoom() ?? 4;
-              vista.animate({
-                center: geom.getCoordinates(),
-                zoom: Math.min(zoomActual + 2, 16),
-                duration: 350
-              });
-              return;
+            try {
+              const miembros: Feature<Point>[] = hit.get('features') ?? [];
+              console.log('Miembros en hit:', miembros.length);
+
+              if (miembros.length > 1) {
+                const geom = hit.getGeometry() as Point;
+                const vista = this.map!.getView();
+                const zoomActual = vista.getZoom() ?? 4;
+                vista.animate({
+                  center: geom.getCoordinates(),
+                  zoom: Math.min(zoomActual + 2, 16),
+                  duration: 350
+                });
+                return;
+              }
+
+              const origen = miembros[0] ?? hit;
+              const anyoStr = String(origen.get('año') ?? '');
+              const personaRaw = String(origen.get('persona') ?? '');
+              const mes = origen.get('mes') as number | undefined;
+              const dia = origen.get('dia') as number | undefined;
+
+              this.detalleSeleccionado = {
+                pais: String(origen.get('pais') ?? ''),
+                anyo: anyoStr,
+                viajeros: this.construirViajeros(personaRaw, anyoStr, mes, dia),
+                descripcion: String(origen.get('descripcion') ?? '')
+              };
+
+              console.log('detalleSeleccionado asignado:', this.detalleSeleccionado);
+              this.cdr.detectChanges();
+            } catch (err) {
+              console.error('Error al abrir detalle del pin:', err);
             }
-
-            const origen = miembros[0] ?? hit;
-            const anyoStr = String(origen.get('año') ?? '');
-            const personaRaw = String(origen.get('persona') ?? '');
-            const mes = origen.get('mes') as number | undefined;
-            const dia = origen.get('dia') as number | undefined;
-
-            this.detalleSeleccionado = {
-              pais: String(origen.get('pais') ?? ''),
-              anyo: anyoStr,
-              viajeros: this.construirViajeros(personaRaw, anyoStr, mes, dia),
-              descripcion: String(origen.get('descripcion') ?? '')
-            };
           });
         });
 
@@ -217,10 +231,10 @@ export class MapComponent implements OnInit, OnDestroy {
 
     if (cantidad <= 1) {
       return new Style({
-        image: new Icon({
-          src: 'assets/icons/ubicacionAmarillo.png',
-          scale: 0.048,
-          rotation: 0
+        image: new CircleStyle({
+          radius: 11,
+          fill: new Fill({ color: '#B4532A' }),
+          stroke: new Stroke({ color: '#FFFCF7', width: 2.5 })
         })
       });
     }
@@ -228,13 +242,13 @@ export class MapComponent implements OnInit, OnDestroy {
     return new Style({
       image: new CircleStyle({
         radius: cantidad >= 10 ? 20 : 16,
-        fill: new Fill({ color: 'rgba(245, 158, 11, 0.92)' }),
-        stroke: new Stroke({ color: '#ffffff', width: 3 })
+        fill: new Fill({ color: 'rgba(31, 95, 115, 0.92)' }),
+        stroke: new Stroke({ color: '#FFFCF7', width: 2.5 })
       }),
       text: new Text({
         text: String(cantidad),
-        fill: new Fill({ color: '#ffffff' }),
-        font: 'bold 13px Arial, sans-serif'
+        fill: new Fill({ color: '#FFFFFF' }),
+        font: '700 13px "DM Sans", sans-serif'
       })
     });
   }
@@ -249,6 +263,46 @@ export class MapComponent implements OnInit, OnDestroy {
     this.dataGrafica = Object.entries(this.paisesVisitados).map(([country, visits]) => ({ country, visits }));
     this.totalPaisesVisitados = Object.keys(this.paisesVisitados).length;
     this.totalVisitasGlobales = Object.values(this.paisesVisitados).reduce((a, b) => a + b, 0);
+    this.topPaises = [...this.dataGrafica]
+      .sort((a, b) => b.visits - a.visits)
+      .slice(0, 4);
+
+    this.paisFavorito = this.topPaises[0]
+      ? { nombre: this.topPaises[0].country, visitas: this.topPaises[0].visits }
+      : null;
+
+    const anyos = localizaciones
+      .map((loc) => Number(loc.año))
+      .filter((n) => !Number.isNaN(n) && n > 0);
+
+    if (anyos.length > 0) {
+      const minAnyo = Math.min(...anyos);
+      const maxAnyo = Math.max(...anyos);
+      this.rangoAnyos = minAnyo === maxAnyo ? `${minAnyo}` : `${minAnyo} – ${maxAnyo}`;
+    } else {
+      this.rangoAnyos = '';
+    }
+
+    const conteoPersonas: Record<string, number> = {};
+    for (const loc of localizaciones) {
+      const raw = String(loc.personas ?? '').trim();
+      if (!raw || raw.toLowerCase() === 'todos') {
+        for (const nombre of this.commonService.nombresFamilia || []) {
+          const clave = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
+          conteoPersonas[clave] = (conteoPersonas[clave] ?? 0) + 1;
+        }
+      } else {
+        for (const parte of raw.split(',').map((s) => s.trim()).filter(Boolean)) {
+          const clave = parte.charAt(0).toUpperCase() + parte.slice(1).toLowerCase();
+          conteoPersonas[clave] = (conteoPersonas[clave] ?? 0) + 1;
+        }
+      }
+    }
+
+    const topPersonaEntry = Object.entries(conteoPersonas).sort((a, b) => b[1] - a[1])[0];
+    this.viajeroTop = topPersonaEntry
+      ? { nombre: topPersonaEntry[0], veces: topPersonaEntry[1] }
+      : null;
   }
 
   getFeature(loc: any): Feature<Point> {

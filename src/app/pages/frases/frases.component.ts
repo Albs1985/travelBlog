@@ -5,6 +5,11 @@ import { Frase } from '../../interfaces/contenido.interface';
 import { FrasesService } from '../../services/frases.service';
 import { AutenticationService } from '../../services/autentication.service';
 
+function aNumero(valor: unknown): number {
+  const n = Number(valor);
+  return Number.isFinite(n) ? n : 0;
+}
+
 @Component({
   selector: 'app-frases',
   templateUrl: './frases.component.html',
@@ -12,7 +17,7 @@ import { AutenticationService } from '../../services/autentication.service';
 })
 export class FrasesComponent {
   p = 1;
-  pageSize = 10;
+  pageSize = 25;
   maxSizeDisplay = 10;
 
   // Control de Token y UI de edición
@@ -22,7 +27,7 @@ export class FrasesComponent {
   modoEdicion = false;
   cargandoAccion = false;
 
-  // 👈 NUEVO: Control de elementos que se están eliminando actualmente
+  // Control de elementos que se están eliminando actualmente
   idsEliminando: Set<number | string> = new Set();
 
   // Objeto formulario
@@ -36,8 +41,8 @@ export class FrasesComponent {
     this.recargar$.pipe(startWith(undefined))
   ]).pipe(
     switchMap(([termino]) => this.servicioFrases.obtenerFrasesYFiltrar(termino)),
-    map(frases => [...frases].sort((a, b) =>
-      Number(b.fecha) - Number(a.fecha) || Number(b.id) - Number(a.id)
+    map(frases => [...frases].sort(
+      (a, b) => aNumero(b.fecha) - aNumero(a.fecha) || aNumero(b.id) - aNumero(a.id)
     ))
   );
 
@@ -118,7 +123,6 @@ export class FrasesComponent {
   }
 
   eliminar(id: number | string | undefined, event: Event): void {
-    // 👈 Evitamos cualquier propagación o comportamiento por defecto del evento
     event.stopPropagation();
     event.preventDefault();
 
@@ -130,7 +134,6 @@ export class FrasesComponent {
     }
 
     if (confirm('¿Estás seguro de que deseas eliminar este recuerdo?')) {
-      // 1. Añadimos el ID al Set para bloquear y mostrar estado visual de carga
       this.idsEliminando.add(id);
 
       this.servicioFrases.eliminarFrase(Number(id), this.githubToken).subscribe({

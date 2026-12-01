@@ -1,0 +1,106 @@
+:host { display: block; }
+
+.fam-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.fam-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+  cursor: pointer;
+  transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.fam-card:hover {
+  background: var(--sand-50);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-md);
+}
+
+.fam-card:active {
+  transform: scale(.985);
+}
+
+.fam-card--recetas {
+  background: var(--sand-50);
+  box-shadow: inset 0 0 0 1px rgba(180, 83, 42, .24), var(--shadow-sm);
+}
+
+.fam-card--recetas:hover {
+  background: var(--sand-100);
+}
+
+.fam-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.fam-card__icon .ic {
+  width: 19px;
+  height: 19px;
+}
+
+.fam-card__icon--sea {
+  background: var(--sand-200);
+  color: var(--sea-700);
+}
+
+.fam-card__icon--terra {
+  background: rgba(180, 83, 42, .12);
+  color: var(--terra-700);
+}
+
+.fam-card__body {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.fam-card__title {
+  font: 700 .92rem/1.2 var(--font-body);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fam-card__desc {
+  font: 400 .78rem/1.25 var(--font-body);
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fam-card__chev {
+  width: 16px;
+  height: 16px;
+  color: var(--terra-700);
+  flex-shrink: 0;
+}
+
+.fam-sec { scroll-margin-top: calc(var(--header-offset) + 24px); }
+.fam-sec + .fam-sec { margin-top: var(--space-7); }
+
+@media (min-width: 900px) {
+  .fam-index {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

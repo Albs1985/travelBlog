@@ -22,26 +22,36 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              "src/manifest.webmanifest"
             ],
             "styles": [
-              "src/assets/css/style.css",
-              "src/assets/sass/style.scss",
               "src/styles.css"
             ],
-            "scripts": []
+            "allowedCommonJsDependencies": [
+              "p-retry",
+              "core-js",
+              "raf",
+              "rgbcolor",
+              "xml-utils",
+              "html2canvas",
+              "rbush"
+            ],
+            "scripts": [],
+            "serviceWorker": true,
+            "ngswConfigPath": "ngsw-config.json"
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
+                  "maximumWarning": "3mb",
                   "maximumError": "5mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
+                  "maximumWarning": "10kb",
                   "maximumError": "10kb"
                 }
               ],
@@ -89,8 +99,6 @@
               "src/assets"
             ],
             "styles": [
-              "src/assets/css/style.css",
-              "src/assets/sass/style.scss",
               "src/styles.css"
             ],
             "scripts": []
