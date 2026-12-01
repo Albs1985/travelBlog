@@ -11,19 +11,6 @@
           "auth": "WAls2fzan-0sD_wfEZdrTA"
         }
       }
-    },
-    {
-      "id": "aHR0cHM6Ly9mY20u",
-      "nombre": "Movil Albert S",
-      "actualizadoEn": "2026-11-30T15:37:35.875Z",
-      "subscription": {
-        "endpoint": "https://fcm.googleapis.com/fcm/send/csxhlMBMP0Y:APA91bEn9M3Fn-HAFdOXCiXaT28L61010D4Mm8kexsfQLx8CGm0dtPVVBwDJTAhe2v6WCgsCL-JyV835H_XF69O0rhqcUsiL04N3ADEnnrgXkITjiZ2KwA5Dw9kWyx-FuczwIzzEju2n",
-        "expirationTime": null,
-        "keys": {
-          "p256dh": "BIkULXxpdgLXsyQrHFNzQpCux_3WvZJYJIn1BAdzKyItwa-vbg7Wa93gCR0gIjTV_VgEyVt4lCdPY5U2ph6th7k",
-          "auth": "JiN2BNJVwg6_I9StVEHILg"
-        }
-      }
     }
   ]
 }
