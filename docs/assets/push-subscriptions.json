@@ -1,16 +1,5 @@
 {
   "subscriptions": [
-    {
-      "id": "aHR0cHM6Ly93ZWIu",
-      "nombre": "Movil iphone albert",
-      "actualizadoEn": "2026-11-30T14:55:18.766Z",
-      "subscription": {
-        "endpoint": "https://web.push.apple.com/QHAcEkxpLDa2pi5MupDp3dXvQO8GWHXqOh0OGvBrg2fDmEE_U0Vocqo21y30rZHo_kq5Mt0xrbwOh4v5f9mbX9ELH_D_ZT9EOxXeXuVcCxcDms9atpfILTgD_LeEmpXrmZAHLbXdPW7thUMkmcKQVQd74DHEgzRWz6cxIKRr6nQ",
-        "keys": {
-          "p256dh": "BBGdV9k_gwtgcFNoFw6adiTqBzfnrApbW13iQqR9O1_5G9pDCJ5XtNh4C6wbNPNEKPuJ-GdCRDsJFGzBHE9n12s",
-          "auth": "WAls2fzan-0sD_wfEZdrTA"
-        }
-      }
-    }
+
   ]
 }
