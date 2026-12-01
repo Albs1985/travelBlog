@@ -1327,6 +1327,39 @@
       ],
       "numFotos": 15,
       "anterior": "2025-08-15_Formigal",
+      "siguiente": "2026-06-29_Puertomingalvo"
+    },
+    {
+      "id": "2026-06-29_Puertomingalvo",
+      "archivo": "2026-06-29-Puertomingalvo",
+      "anyo": 2026,
+      "fechaInicio": "2026-06-29",
+      "fechaFin": "2026-08-05",
+      "diaInicio": "29",
+      "mesInicio": "06",
+      "diaFin": "05",
+      "mesFin": "08",
+      "destino": "Puertomingalvo",
+      "categoria": "Playa",
+      "provincia": "Teruek",
+      "pais": "España",
+      "precio": 12221,
+      "estancia": "Caravana",
+      "tipoEstancia": "Airbnb",
+      "transporte": [
+        "Caravana",
+        "Coche"
+      ],
+      "personas": [],
+      "portada": "2026/puertomingalvoPrincipal.jpg",
+      "fotos": [
+        "2026/puertomingalvo1.jpg",
+        "2026/puertomingalvo2.jpg",
+        "2026/puertomingalvo4.jpg",
+        "2026/puertomingalvo3.jpg"
+      ],
+      "numFotos": 4,
+      "anterior": "2026-06-29_Isla Tabarca",
       "siguiente": ""
     }
   ]
