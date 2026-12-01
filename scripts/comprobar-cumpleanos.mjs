@@ -107,20 +107,49 @@ const payload = JSON.stringify({
   }
 });
 
+const MAX_FALLOS_CONSECUTIVOS = 3;
 const activas = [];
+let huboCambiosEnLista = false;
+
 for (const item of listaSubs) {
   try {
     await sendNotification(item.subscription, payload);
-    activas.push(item);
+    if (item.fallosConsecutivos) {
+      const { fallosConsecutivos, ...limpio } = item;
+      activas.push(limpio);
+      huboCambiosEnLista = true;
+    } else {
+      activas.push(item);
+    }
     console.log(`Cumpleaños enviado a: ${item.nombre || item.id}`);
   } catch (err) {
     if (err?.statusCode === 404 || err?.statusCode === 410) {
-      console.log(`Eliminando suscripción caducada (${err.statusCode}): ${item.nombre || item.id}`);
+      const fallos = (item.fallosConsecutivos || 0) + 1;
+      if (fallos >= MAX_FALLOS_CONSECUTIVOS) {
+        console.log(
+          `Eliminando suscripción tras ${fallos} fallos consecutivos (${err.statusCode}): ${item.nombre || item.id}`
+        );
+        huboCambiosEnLista = true;
+      } else {
+        console.warn(
+          `Fallo ${fallos}/${MAX_FALLOS_CONSECUTIVOS} (${err.statusCode}) en ${item.nombre || item.id}; se conserva por ahora.`
+        );
+        activas.push({ ...item, fallosConsecutivos: fallos });
+        huboCambiosEnLista = true;
+      }
     } else {
       console.error(`Error enviando a ${item.nombre || item.id}:`, err);
       activas.push(item);
     }
   }
+}
+
+if (huboCambiosEnLista) {
+  const limpio = JSON.stringify({ subscriptions: activas }, null, 2) + '\n';
+  await Promise.all([
+    fs.writeFile(rutaDocsSubs, limpio, 'utf8'),
+    fs.writeFile(rutaSrcSubs, limpio, 'utf8')
+  ]);
 }
 
 if (activas.length !== listaSubs.length) {

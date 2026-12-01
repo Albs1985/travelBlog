@@ -164,21 +164,26 @@ export class NotificationPushService {
 
     this.swPush.notificationClicks.subscribe(async ({ notification }) => {
       const ruta: string | undefined = notification?.data?.ruta;
+      const destinoHash = ruta ? (ruta.startsWith('#') ? ruta : `#${ruta}`) : '';
 
-      if (ruta) {
-        if (ruta.startsWith('/viaje/')) {
-          const idViaje = decodeURIComponent(ruta.replace('/viaje/', ''));
-          try {
-            const viajeEncontrado = await firstValueFrom(
-              this.viajesService.viaje(idViaje).pipe(take(1))
-            );
-            await this.router.navigateByUrl(viajeEncontrado ? ruta : '/viajes');
-          } catch {
-            await this.router.navigateByUrl('/viajes');
-          }
-        } else {
-          await this.router.navigateByUrl(ruta);
+      try {
+        this.viajesService.invalidarCache();
+        await firstValueFrom(this.viajesService.recargarIndice().pipe(take(1)));
+
+        if ('caches' in window) {
+          const nombres = await caches.keys();
+          await Promise.all(nombres.map((n) => caches.delete(n)));
         }
+      } catch (err) {
+        console.warn('Error refrescando datos al pulsar notificación:', err);
+      }
+
+      if (destinoHash) {
+        // Asegura que la URL tenga el hash del viaje antes de recargar o navegar
+        if (window.location.hash !== destinoHash) {
+          window.location.hash = destinoHash;
+        }
+        await this.router.navigateByUrl(ruta!);
       }
 
       if (this.swUpdate.isEnabled) {
@@ -186,12 +191,10 @@ export class NotificationPushService {
           const hayNueva = await this.swUpdate.checkForUpdate();
           if (hayNueva) {
             await this.swUpdate.activateUpdate();
-            if (!ruta) {
-              document.location.reload();
-            }
+            document.location.reload();
           }
         } catch (err) {
-          console.warn('No se pudo forzar actualización al abrir notificación:', err);
+          console.warn('Error comprobando actualización del SW:', err);
         }
       }
     });
