@@ -6,6 +6,7 @@ import { ContenidoService } from './contenido.service';
 import { filtrar } from './buscar.util';
 import { Dibujo } from '../interfaces/contenido.interface';
 import { NotificationPushService } from './notification-push.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({ providedIn: 'root' })
 export class DibujosService {
@@ -26,7 +27,8 @@ export class DibujosService {
   constructor(
     private contenido: ContenidoService,
     private http: HttpClient,
-    private push: NotificationPushService
+    private push: NotificationPushService,
+    private translate: TranslateService
   ) {}
 
   buscar(termino: string): Observable<Dibujo[]> {
@@ -340,10 +342,13 @@ export class DibujosService {
                 return listaSegura;
               })),
               concatMap(() => {
+                const fallbackUna = this.translate.instant('app.dibujo.unaFallback');
                 const tituloLote =
                   nuevosRegistrosData.length === 1
-                    ? nuevosRegistrosData[0].persona || 'Dibujo nuevo'
-                    : `${nuevosRegistrosData.length} dibujos nuevos`;
+                    ? nuevosRegistrosData[0].persona || fallbackUna
+                    : this.translate.instant('app.dibujo.varias', {
+                        count: nuevosRegistrosData.length,
+                      });
                 return this.push.dispararNotificacion(token, 'dibujo', tituloLote).pipe(
                   catchError((err) => {
                     console.warn('Dibujos guardados, pero falló el disparo de notificación push:', err);

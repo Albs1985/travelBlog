@@ -210,7 +210,15 @@
     "simon": "Simó",
     "puzzle": "Trencaclosques",
     "conecta4": "Connecta 4",
-    "registrar_push": "Registra dispositiu"
+    "registrar_push": "Registra dispositiu",
+    "favorito": {
+      "unaFallback": "Foto favorita nova",
+      "varias": "{{count}} fotos favorites noves"
+    },
+    "dibujo": {
+      "unaFallback": "Dibuix nou",
+      "varias": "{{count}} dibuixos nous"
+    }
   },
   "cumpleanos": {
     "titulo": "Calendari d'Aniversaris",

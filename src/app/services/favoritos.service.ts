@@ -6,6 +6,7 @@ import { ContenidoService } from './contenido.service';
 import { filtrar } from './buscar.util';
 import { FotoFavorita } from '../interfaces/contenido.interface';
 import { NotificationPushService } from './notification-push.service';
+import { TranslateService } from '@ngx-translate/core';
 
 export interface FotoFavoritaPendiente {
   file: File;
@@ -34,7 +35,8 @@ export class FavoritosService {
   constructor(
     private contenido: ContenidoService,
     private http: HttpClient,
-    private push: NotificationPushService
+    private push: NotificationPushService,
+    private translate: TranslateService
   ) {}
 
   buscar(termino: string): Observable<FotoFavorita[]> {
@@ -209,10 +211,13 @@ export class FavoritosService {
                 return listaSegura;
               })),
               concatMap(() => {
+                const fallbackUna = this.translate.instant('app.favorito.unaFallback');
                 const tituloLote =
                   nuevosRegistrosData.length === 1
-                    ? nuevosRegistrosData[0].lugar || 'Foto favorita nueva'
-                    : `${nuevosRegistrosData.length} fotos favoritas nuevas`;
+                    ? nuevosRegistrosData[0].lugar || fallbackUna
+                    : this.translate.instant('app.favorito.varias', {
+                        count: nuevosRegistrosData.length,
+                      });
                 return this.push.dispararNotificacion(token, 'favorito', tituloLote).pipe(
                   catchError((err) => {
                     console.warn('Favoritos guardados, pero falló el disparo de notificación push:', err);

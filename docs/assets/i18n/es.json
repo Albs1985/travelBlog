@@ -210,7 +210,15 @@
     "simon": "Simón",
     "puzzle": "Rompecabezas",
     "conecta4": "Conecta 4",
-    "registrar_push": "Registra dispositivo"
+    "registrar_push": "Registra dispositivo",
+    "favorito": {
+      "unaFallback": "Foto favorita nueva",
+      "varias": "{{count}} fotos favoritas nuevas"
+    },
+    "dibujo": {
+      "unaFallback": "Dibujo nuevo",
+      "varias": "{{count}} dibujos nuevos"
+    }
   },
   "cumpleanos": {
     "titulo": "Calendario de Cumpleaños",
