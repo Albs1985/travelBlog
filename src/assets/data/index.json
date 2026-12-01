@@ -1327,6 +1327,42 @@
       ],
       "numFotos": 15,
       "anterior": "2025-08-15_Formigal",
+      "siguiente": "2026-06-29_Hehejej"
+    },
+    {
+      "id": "2026-06-29_Hehejej",
+      "archivo": "2026-06-29-Hehejej",
+      "anyo": 2026,
+      "fechaInicio": "2026-06-29",
+      "fechaFin": "2026-06-29",
+      "diaInicio": "29",
+      "mesInicio": "06",
+      "diaFin": "29",
+      "mesFin": "06",
+      "destino": "Hehejej",
+      "categoria": "Playa",
+      "provincia": "",
+      "pais": "España",
+      "precio": 0,
+      "estancia": "Caravana",
+      "tipoEstancia": "Airbnb",
+      "transporte": [
+        "Avion",
+        "Coche"
+      ],
+      "personas": [
+        "Alba",
+        "Albert",
+        "Mateu",
+        "Marina"
+      ],
+      "portada": "2026/hehejejPrincipal.jpg",
+      "fotos": [
+        "2026/hehejej1.jpg",
+        "2026/hehejej2.jpg"
+      ],
+      "numFotos": 2,
+      "anterior": "2026-06-29_Isla Tabarca",
       "siguiente": ""
     }
   ]
