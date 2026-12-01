@@ -15,20 +15,6 @@
     {
       "id": "aHR0cHM6Ly9mY20u",
       "nombre": "Movil Albert S",
-      "actualizadoEn": "2026-12-01T11:35:53.320Z",
-      "subscription": {
-        "endpoint": "https://fcm.googleapis.com/fcm/send/cV-ikSoS8ZQ:APA91bH9UF6NEnJDAp9b5Us46_BD5fRViTVQcRn1Mtq9G5OyJrB7HKbiYfoDzYRhOGbM18LhCXnXe5YGBNXbbYr3TcNmt1UBLn3Fdp3FweKNNRSkOnt5Q_Fb_ToGlt0hZjTBTZenTzkX",
-        "expirationTime": null,
-        "keys": {
-          "p256dh": "BJm3TKHJoU6jYO5pIJrks3pi-24pE51nhZP__WE5K5EaWJhdIORpAtafNZbXK5ohHmqWjtBq-Vsr0OfmXy0W69M",
-          "auth": "I5A1mznoQG-4b7Bh6XzEnQ"
-        }
-      },
-      "fallosConsecutivos": 1
-    },
-    {
-      "id": "aHR0cHM6Ly9mY20u",
-      "nombre": "Movil Albert S",
       "actualizadoEn": "2026-12-01T12:49:47.845Z",
       "subscription": {
         "endpoint": "https://fcm.googleapis.com/fcm/send/dN3FFWXAJ20:APA91bFTsZUlz_MNzvNYjhN71EqryEAsrA5Rlnn6kvQOvgsfMduGMi2PeBUJXcbEwSIJAxKhIrZKp7_L2z-FLadk73NZcN7rC9cwBWhUUJsp5jrcZuztFTMI5qVxnPlXja8nHPwfpbxo",
