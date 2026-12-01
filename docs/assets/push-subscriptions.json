@@ -23,7 +23,8 @@
           "p256dh": "BKwLhXwJxpaomVdcHnSTUKLOOeLNGeeq5CUP76OOcm0XK9jllfA9OzMM_UsAfjqDMuh3PEfwFbScGSXTYHcGtao",
           "auth": "wMIIKDkQSxDBCuRBc1TTBg"
         }
-      }
+      },
+      "fallosConsecutivos": 1
     }
   ]
 }
