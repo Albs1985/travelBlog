@@ -1,5 +1,28 @@
 [
   {
+    "src": "favoritos/fotoFav_1796387414574_0.jpg",
+    "anyo": "2026",
+    "lugar": "Valdelinares",
+    "etiquetas": "Xiquets, Germans, Neu, Snow, Nieve",
+    "personas": [
+      "Mateu",
+      "Marina",
+      "Alba"
+    ],
+    "desc": "Primer día de neu!!"
+  },
+  {
+    "src": "favoritos/fotoFav_1796387414574_1.jpg",
+    "anyo": "2026",
+    "lugar": "Valdelinares",
+    "etiquetas": "Xiquets, Germans,Neu, Nieve, snow",
+    "personas": [
+      "Mateu",
+      "Marina"
+    ],
+    "desc": "Els germanets disfrutant de la neu"
+  },
+  {
     "src": "favoritos/fotoFav_1796305573523_0.jpg",
     "anyo": "2026",
     "lugar": "Burjassot",
