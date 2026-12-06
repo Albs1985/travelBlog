@@ -1,5 +1,27 @@
 [
   {
+    "src": "favoritos/fotoFav_1796552883054_1.jpg",
+    "anyo": "2026",
+    "lugar": "Valdelinares",
+    "etiquetas": "Neu, Nieve, snow, padel",
+    "personas": [
+      "Mateu",
+      "Albert"
+    ],
+    "desc": "Pádel, deporte de invierno "
+  },
+  {
+    "src": "favoritos/fotoFav_1796552883054_0.jpg",
+    "anyo": "2026",
+    "lugar": "Puertomingalvo",
+    "etiquetas": "Neu, Nieve, Snow",
+    "personas": [
+      "Marina",
+      "iaia Ana"
+    ],
+    "desc": "Primeres neus a Puerto"
+  },
+  {
     "src": "favoritos/fotoFav_1796396655818_0.jpg",
     "anyo": "2026",
     "lugar": "Valdelinares ",
