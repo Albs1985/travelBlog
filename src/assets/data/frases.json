@@ -355,5 +355,12 @@
     "fecha": "2026",
     "frase": "Una cáscara de serpiente!",
     "explicacion": "En casa de Gloria i Jaime, amb la pell de serp que es van trobar"
+  },
+  {
+    "id": 52,
+    "persona": "Mateu",
+    "fecha": "2024",
+    "frase": "RodolfoL reno",
+    "explicacion": "Volguent dir, Rodolfo El Reno"
   }
 ]
