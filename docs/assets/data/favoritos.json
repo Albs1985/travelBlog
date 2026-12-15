@@ -10,17 +10,6 @@
     "desc": "Marina bailarina. A clase de ballet"
   },
   {
-    "src": "favoritos/fotoFav_1796552883054_1.jpg",
-    "anyo": "2026",
-    "lugar": "Valdelinares",
-    "etiquetas": "Neu, Nieve, snow, padel",
-    "personas": [
-      "Mateu",
-      "Albert"
-    ],
-    "desc": "Pádel, deporte de invierno "
-  },
-  {
     "src": "favoritos/fotoFav_1796552883054_0.jpg",
     "anyo": "2026",
     "lugar": "Puertomingalvo",
@@ -32,6 +21,17 @@
     "desc": "Primeres neus a Puerto"
   },
   {
+    "src": "favoritos/fotoFav_1796552883054_1.jpg",
+    "anyo": "2026",
+    "lugar": "Valdelinares",
+    "etiquetas": "Neu, Nieve, snow, padel",
+    "personas": [
+      "Mateu",
+      "Albert"
+    ],
+    "desc": "Pádel, deporte de invierno "
+  },
+  {
     "src": "favoritos/fotoFav_1796396655818_0.jpg",
     "anyo": "2026",
     "lugar": "Valdelinares ",
@@ -40,17 +40,6 @@
       "Mateu"
     ],
     "desc": "Mateu més bonico ..."
-  },
-  {
-    "src": "favoritos/fotoFav_1796387414574_1.jpg",
-    "anyo": "2026",
-    "lugar": "Valdelinares",
-    "etiquetas": "Xiquets, Germans,Neu, Nieve, snow",
-    "personas": [
-      "Mateu",
-      "Marina"
-    ],
-    "desc": "Els germanets disfrutant de la neu"
   },
   {
     "src": "favoritos/fotoFav_1796387414574_0.jpg",
@@ -65,14 +54,15 @@
     "desc": "Primer día de neu!!"
   },
   {
-    "src": "favoritos/fotoFav_1796305573523_1.jpg",
+    "src": "favoritos/fotoFav_1796387414574_1.jpg",
     "anyo": "2026",
-    "lugar": "Godella, Colegi Domus",
-    "etiquetas": "Basket, baloncesto, esport",
+    "lugar": "Valdelinares",
+    "etiquetas": "Xiquets, Germans,Neu, Nieve, snow",
     "personas": [
-      "Mateu"
+      "Mateu",
+      "Marina"
     ],
-    "desc": "Mateu, amb l'equip del cole. 3 canastones va colar ixe dia!"
+    "desc": "Els germanets disfrutant de la neu"
   },
   {
     "src": "favoritos/fotoFav_1796305573523_0.jpg",
@@ -83,6 +73,16 @@
       "Marina"
     ],
     "desc": "Marina en les seues primeres clases de ballet"
+  },
+  {
+    "src": "favoritos/fotoFav_1796305573523_1.jpg",
+    "anyo": "2026",
+    "lugar": "Godella, Colegi Domus",
+    "etiquetas": "Basket, baloncesto, esport",
+    "personas": [
+      "Mateu"
+    ],
+    "desc": "Mateu, amb l'equip del cole. 3 canastones va colar ixe dia!"
   },
   {
     "src": "favoritos/fotoFav_1796206006949_0.jpg",
