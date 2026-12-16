@@ -369,5 +369,12 @@
     "fecha": "2026",
     "frase": "Pare, ¿He dinat o he sopat?",
     "explicacion": "Marina, que no s'aclara si dinar es per el dia o per la nit..."
+  },
+  {
+    "id": 54,
+    "persona": "Mateu",
+    "fecha": "2025",
+    "frase": "Qué quiere de-producir?",
+    "explicacion": "Qué quiere re-producir? Sona dins del Seat Ateca per a escoltar música"
   }
 ]
