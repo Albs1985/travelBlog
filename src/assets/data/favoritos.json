@@ -1,5 +1,49 @@
 [
   {
+    "src": "favoritos/fotoFav_1797706389549_0.jpg",
+    "anyo": "2026",
+    "lugar": "Paterna, parc central",
+    "etiquetas": "Xiquets, Germans, cosins",
+    "personas": [
+      "Mateu",
+      "Guillem",
+      "Alba"
+    ],
+    "desc": "Cumple de Guillem 1 any"
+  },
+  {
+    "src": "favoritos/fotoFav_1797706389549_1.jpg",
+    "anyo": "2026",
+    "lugar": "Paterna, parc central",
+    "etiquetas": "Iaios, abracito",
+    "personas": [
+      "Iaia Ana",
+      "Marina"
+    ],
+    "desc": "Abracito de la neta"
+  },
+  {
+    "src": "favoritos/fotoFav_1797706389550_2.jpg",
+    "anyo": "2026",
+    "lugar": "Godella, Pitufo",
+    "etiquetas": "Xiquets, bany, espuma",
+    "personas": [
+      "Mateu"
+    ],
+    "desc": "Bany d'espuma!!"
+  },
+  {
+    "src": "favoritos/fotoFav_1797706389550_3.jpg",
+    "anyo": "2026",
+    "lugar": "Godella, Pitufo",
+    "etiquetas": "Xiquets, Germans",
+    "personas": [
+      "Mateu",
+      "Marina"
+    ],
+    "desc": "Parelleta en el bany d'espuma"
+  },
+  {
     "src": "favoritos/fotoFav_1796898370823_0.jpg",
     "anyo": "2026",
     "lugar": "Burjassot, ballet",
