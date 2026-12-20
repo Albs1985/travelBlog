@@ -383,5 +383,12 @@
     "fecha": "2026",
     "frase": "Te pegue una mofetà!!",
     "explicacion": "De broma, pa dir que te pegue una Bofetà..."
+  },
+  {
+    "id": 56,
+    "persona": "Mateu",
+    "fecha": "2024",
+    "frase": "Bola de remolición",
+    "explicacion": "Bola de demolición "
   }
 ]
