@@ -376,5 +376,12 @@
     "fecha": "2025",
     "frase": "Qué quiere de-producir?",
     "explicacion": "Qué quiere re-producir? Sona dins del Seat Ateca per a escoltar música"
+  },
+  {
+    "id": 55,
+    "persona": "Mateu",
+    "fecha": "2026",
+    "frase": "Te pegue una mofetà!!",
+    "explicacion": "De broma, pa dir que te pegue una Bofetà..."
   }
 ]
