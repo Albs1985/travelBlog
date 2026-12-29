@@ -50,6 +50,19 @@
         }
       },
       "fallosConsecutivos": 1
+    },
+    {
+      "id": "aHR0cHM6Ly9mY20u",
+      "nombre": "Movil Albert S",
+      "actualizadoEn": "2026-12-29T16:43:42.281Z",
+      "subscription": {
+        "endpoint": "https://fcm.googleapis.com/fcm/send/dykuD_xfG9I:APA91bGRqQoVZ6LbClXZym1T2eK6u-IPcaHBmFoarJK5lVRPDCHgfEe8ziukI1nXSyb5dyYmaoPwBaeWY2dRMMtZ_OKIKLDPe-V3g2SrGyJJY8vzLwghv7DCyOdP02AMlJTiw6CID6YC",
+        "expirationTime": null,
+        "keys": {
+          "p256dh": "BK9wLf8RQ9lW4KQsVx4xwigH8Y0iiNdVbqH9o4wy3f7NKWggSAum86J8tFZQhAKK1KJv5MTXibSwdZq1tW25lv4",
+          "auth": "7rLZnlYdttdYU7uQrCVJGQ"
+        }
+      }
     }
   ]
 }
