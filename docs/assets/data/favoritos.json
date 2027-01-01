@@ -1,5 +1,105 @@
 [
   {
+    "src": "favoritos/fotoFav_1798796495968_5.jpg",
+    "anyo": "2027",
+    "lugar": "Valdelinares ",
+    "etiquetas": "Xiquets, Germans",
+    "personas": [
+      "Mateu",
+      "Marina"
+    ],
+    "desc": "Nadals a la neu"
+  },
+  {
+    "src": "favoritos/fotoFav_1798796495968_4.jpg",
+    "anyo": "2027",
+    "lugar": "Valdelinares",
+    "etiquetas": "Xiquets, neu, nieve, snow",
+    "personas": [
+      "Mateu",
+      "Marina",
+      "Alba",
+      "Albert"
+    ],
+    "desc": "Nadals en Puertomingalvo "
+  },
+  {
+    "src": "favoritos/fotoFav_1798796495968_3.jpg",
+    "anyo": "2027",
+    "lugar": "Godella, Casa dels Pardo",
+    "etiquetas": "Xiquets, Germans",
+    "personas": [
+      "Mateu",
+      "Marina",
+      "Alba",
+      "Eric",
+      "Julia",
+      "Vera",
+      "Vega",
+      "Pau",
+      "Marc",
+      "Alberto",
+      "Cris",
+      "Raquel",
+      "Tono",
+      "Albert"
+    ],
+    "desc": "Primer cap d'any dels xiquets a casa dels Pardo"
+  },
+  {
+    "src": "favoritos/fotoFav_1798796495968_2.jpg",
+    "anyo": "2027",
+    "lugar": "Godella, casa dels Pardo",
+    "etiquetas": "Xiquets, Germans, cap dany, nochevieja ",
+    "personas": [
+      "Mateu",
+      "Marina",
+      "Alba",
+      "Eric",
+      "Julia",
+      "Vera",
+      "Vega",
+      "Pau",
+      "Marc",
+      "Alberto",
+      "Cris",
+      "Raquel",
+      "Tono"
+    ],
+    "desc": "Primer cap d'any dels xiquets a casa dels Pardo"
+  },
+  {
+    "src": "favoritos/fotoFav_1798796495968_1.jpg",
+    "anyo": "2027",
+    "lugar": "Godella, casa dels Pardo",
+    "etiquetas": "Xiquets, Germans, cap dany, nochevieja ",
+    "personas": [
+      "Mateu",
+      "Marina",
+      "Cris",
+      "Tono",
+      "Julia",
+      "Vera",
+      "Pau",
+      "Marc"
+    ],
+    "desc": "Primer cap d'any dels xiquets a casa dels Pardo"
+  },
+  {
+    "src": "favoritos/fotoFav_1798796495968_0.jpg",
+    "anyo": "2027",
+    "lugar": "Godella, Casa Pardos",
+    "etiquetas": "Xiquets, Germans, Cap dany, nochevieja",
+    "personas": [
+      "Mateu",
+      "Marina",
+      "Pau",
+      "Vera",
+      "Julia"
+    ],
+    "desc": "Primer cap d'any dels xiquets a casa dels Pardo "
+  },
+  {
     "src": "favoritos/fotoFav_1797880634082_1.jpg",
     "anyo": "2026",
     "lugar": "Godella, Pitufo",
